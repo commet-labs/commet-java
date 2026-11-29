@@ -30,7 +30,7 @@ public class CommetHttpClient implements AutoCloseable {
 
     private static final Logger logger = Logger.getLogger("co.commet");
 
-    private static final String BASE_URL = "https://commet.co";
+    private static final String PRODUCTION_BASE_URL = "https://commet.co";
 
     public static final String API_VERSION = "2026-08-27";
 
@@ -70,9 +70,14 @@ public class CommetHttpClient implements AutoCloseable {
 
     public CommetHttpClient(String apiKey, Duration timeout, int retries, boolean telemetry,
                             String apiVersion, boolean debug) {
+        this(apiKey, timeout, retries, telemetry, apiVersion, debug, null);
+    }
+
+    public CommetHttpClient(String apiKey, Duration timeout, int retries, boolean telemetry,
+                            String apiVersion, boolean debug, String baseUrl) {
         this.apiKey = apiKey;
         this.apiVersion = apiVersion;
-        this.baseUrl = BASE_URL + "/api/v1";
+        this.baseUrl = resolveBaseUrl(baseUrl, System.getenv("COMMET_BASE_URL")) + "/api/v1";
         this.maxRetries = retries;
         this.debug = debug;
         this.telemetryEnabled = telemetry;
@@ -609,6 +614,21 @@ public class CommetHttpClient implements AutoCloseable {
             }
         }
         return sb.toString();
+    }
+
+    static String resolveBaseUrl(String configured, String fromEnvironment) {
+        String value = configured != null && !configured.isBlank() ? configured.trim()
+                : fromEnvironment != null ? fromEnvironment.trim() : "";
+        if (value.isEmpty()) {
+            return PRODUCTION_BASE_URL;
+        }
+        HttpUrl parsed = HttpUrl.parse(value);
+        if (parsed == null) {
+            throw new IllegalArgumentException(
+                "Commet SDK: baseUrl must be an absolute URL such as http://localhost:3000, got \"" + value + "\"");
+        }
+        boolean defaultPort = parsed.port() == HttpUrl.defaultPort(parsed.scheme());
+        return parsed.scheme() + "://" + parsed.host() + (defaultPort ? "" : ":" + parsed.port());
     }
 
     private static String loadVersion() {
