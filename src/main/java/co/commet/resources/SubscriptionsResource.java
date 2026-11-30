@@ -60,7 +60,7 @@ public class SubscriptionsResource {
     }
 
     /**
-     * Activate an add-on on a subscription. Creates the activation invoice and charges a prorated amount for the current billing period; the add-on is active once the payment is confirmed. Without a saved payment method, send successUrl to receive a checkout that charges the activation and saves the method. Rejected with 409 while the add-on is active or an activation of it is still processing. An add-on that the subscription's plan version does not sell is rejected with addon_unavailable.
+     * Activate an add-on on a subscription. Creates the activation invoice and charges a prorated amount for the current billing period; the add-on is active once the payment is confirmed. Send successUrl to receive, when there is no saved payment method or it is declined, a checkout that charges the activation and saves the method. Rejected with 409 while the add-on is active or an activation of it is still processing. An add-on that the subscription's plan version does not sell is rejected with addon_unavailable.
      */
     public SubscriptionAddon activateAddon(String id, ActivateAddonParams params) {
         return http.post("/subscriptions/" + id + "/addons", buildBody(
@@ -101,7 +101,7 @@ public class SubscriptionsResource {
     }
 
     /**
-     * Top up a balance subscription. Creates the top-up invoice and charges the customer's payment method for the amount plus tax. Once the payment is confirmed, adds the amount to the subscription's purchased balance (after paying back any overage owed on the plan balance), marks the invoice paid and emits `balance.topped_up`. Purchased balance is spent after the plan balance and is kept until the subscription ends. Without a saved payment method, send successUrl to receive a checkout that charges the top-up and saves the method. Rejected with 400 when the subscription is not on a balance plan, its plan has top-ups turned off, or the amount is below the effective minimum: the plan's minimum top-up in the subscription currency, raised to the currency's minimum charge.
+     * Top up a balance subscription. Creates the top-up invoice and charges the customer's payment method for the amount plus tax. Once the payment is confirmed, adds the amount to the subscription's purchased balance (after paying back any overage owed on the plan balance), marks the invoice paid and emits `balance.topped_up`. Purchased balance is spent after the plan balance and is kept until the subscription ends. Send successUrl to receive, when there is no saved payment method or it is declined, a checkout that charges the top-up and saves the method. Rejected with 400 when the subscription is not on a balance plan, its plan has top-ups turned off, or the amount is below the effective minimum: the plan's minimum top-up in the subscription currency, raised to the currency's minimum charge.
      */
     public BalanceTopup topupBalance(String id, TopupBalanceParams params) {
         return http.post("/subscriptions/" + id + "/balance/topup", buildBody(
@@ -111,7 +111,7 @@ public class SubscriptionsResource {
     }
 
     /**
-     * Cancel immediately or at period end and return the updated subscription.
+     * Cancel immediately or at period end and return the updated subscription. When the plan's group has a default free plan, a paid subscription moves to that plan instead of ending: now when `immediate` is true, otherwise at the end of the period or trial as a scheduled plan change that `POST /subscriptions/{id}/uncancel` undoes. The move sends `subscription.plan_change_scheduled` and `subscription.plan_changed` with the `reason` as `cancelReason`, never `subscription.canceled`. Cancelling the default plan itself ends the subscription.
      */
     public Subscription cancel(String id, CancelSubscriptionParams params) {
         return http.post("/subscriptions/" + id + "/cancel", buildBody(
@@ -125,11 +125,13 @@ public class SubscriptionsResource {
      */
     public PlanChange changePlan(String id, ChangePlanParams params) {
         return http.post("/subscriptions/" + id + "/change-plan", buildBody(
-                "new_plan_id", params.getNewPlanId(),
                 "new_billing_interval", params.getNewBillingInterval(),
                 "success_url", params.getSuccessUrl(),
                 "offer_id", params.getOfferId(),
-                "promo_code", params.getPromoCode()
+                "promo_code", params.getPromoCode(),
+                "new_plan_id", params.getNewPlanId(),
+                "plan_code", params.getPlanCode(),
+                "plan_version_id", params.getPlanVersionId()
         ), params.getIdempotencyKey(), new TypeReference<PlanChange>() {}).getData();
     }
 
@@ -145,7 +147,7 @@ public class SubscriptionsResource {
     }
 
     /**
-     * Purchase a fixed credit pack or choose a whole credit quantity at the subscription plan price and minimum. Creates the purchase invoice, charges the saved payment method and adds the purchased credits once the payment is confirmed. Without a saved payment method, send successUrl to receive a checkout that charges the purchase and saves the method. A credit pack that the subscription's plan version does not sell is rejected with credit_pack_unavailable.
+     * Purchase a fixed credit pack or choose a whole credit quantity at the subscription plan price and minimum. Creates the purchase invoice, charges the saved payment method and adds the purchased credits once the payment is confirmed. Send successUrl to receive, when there is no saved payment method or it is declined, a checkout that charges the purchase and saves the method. A credit pack that the subscription's plan version does not sell is rejected with credit_pack_unavailable.
      */
     public CreditGrant purchaseCredits(String id, PurchaseCreditsParams params) {
         return http.post("/subscriptions/" + id + "/credits", buildBody(
@@ -226,15 +228,17 @@ public class SubscriptionsResource {
      */
     public PreviewChange previewChange(String id, PreviewChangePlanParams params) {
         return http.post("/subscriptions/" + id + "/preview-change", buildBody(
-                "plan_id", params.getPlanId(),
                 "billing_interval", params.getBillingInterval(),
                 "offer_id", params.getOfferId(),
-                "promo_code", params.getPromoCode()
+                "promo_code", params.getPromoCode(),
+                "plan_id", params.getPlanId(),
+                "plan_code", params.getPlanCode(),
+                "plan_version_id", params.getPlanVersionId()
         ), params.getIdempotencyKey(), new TypeReference<PreviewChange>() {}).getData();
     }
 
     /**
-     * Reactivates a subscription. A past_due subscription retries its outstanding renewal charge (recovering to active on success). A canceled subscription generates a fresh invoice, charges the saved card, and resets the billing period; when that invoice totals zero, for example under an Offer, it is marked paid without a charge and the subscription becomes active at once, still requiring a saved payment method. On a successful charge the subscription becomes active; a declined charge returns an error with a recoveryUrl in the error details that can be sent to the customer to update their card. A canceled subscription may apply an Offer by offerId; past-due recovery cannot.
+     * Reactivates a subscription. A past_due subscription retries its outstanding renewal charge (recovering to active on success). A canceled subscription generates a fresh invoice, charges the saved card, and resets the billing period; when that invoice totals zero, for example under an Offer, it is marked paid without a charge and the subscription becomes active at once, still requiring a saved payment method. On a successful charge the subscription becomes active; a declined charge returns an error with a recoveryUrl in the error details that can be sent to the customer to update their card. A past_due subscription without a payment method returns no_payment_method with the same recoveryUrl. A canceled subscription may apply an Offer by offerId; past-due recovery cannot.
      */
     public ReactivatedSubscription reactivate(String id, ReactivateSubscriptionParams params) {
         return http.post("/subscriptions/" + id + "/reactivate", buildBody(
@@ -278,7 +282,7 @@ public class SubscriptionsResource {
     }
 
     /**
-     * Revert a scheduled cancellation and return the updated subscription. Only works before cancellation takes effect.
+     * Revert a scheduled cancellation and return the updated subscription. Only works before cancellation takes effect. When the cancellation scheduled a move to the group's default plan instead, it reverts that move: the subscription keeps its plan and renews normally.
      */
     public Subscription uncancel(String id, UncancelSubscriptionParams params) {
         return http.post("/subscriptions/" + id + "/uncancel", Map.of(), params.getIdempotencyKey(), new TypeReference<Subscription>() {}).getData();
@@ -294,10 +298,12 @@ public class SubscriptionsResource {
     }
 
     /**
-     * List all subscriptions. Filter by customer ID or status.
+     * List subscriptions, newest first. Filter by customer ID, status or plan version. Send `limit` or `cursor` to receive them in pages and follow `nextCursor` while `hasMore` is true; without them the response holds every matching subscription, up to 80,000.
      */
     public SubscriptionsListResult list(ListSubscriptionsParams params) {
         return http.get("/subscriptions", buildBody(
+                "cursor", params.getCursor(),
+                "limit", params.getLimit(),
                 "customer_id", params.getCustomerId(),
                 "status", params.getStatus(),
                 "plan_version_id", params.getPlanVersionId()
@@ -305,7 +311,7 @@ public class SubscriptionsResource {
     }
 
     /**
-     * Create a subscription for a customer. Commet selects the default price when priceId is omitted. The subscription starts at the base USD price; market and currency are resolved from the buyer's request country when the checkout opens. Without an offer override, Commet applies the price's automatic introductory Offer. Pass offerId to apply an active compatible Offer directly, or cardPromotionId to preselect a card-eligible Promotional Offer for the initial checkout when card promotions are enabled for the organization. For the initial checkout, provider accepts either a processor name or an exact payment connection ID. When the price's free trial requires no payment method, the subscription starts trialing right away with no checkout (checkoutUrl null, hasPaymentMethod false); it cannot be combined with offerId, promoCode, cardPromotionId or provider, and an organization that cannot charge yet receives 403.
+     * Create a subscription for a customer. Commet selects the default price when priceId is omitted. The subscription starts at the base USD price; market and currency are resolved from the buyer's request country when the checkout opens. Without an offer override, Commet applies the price's automatic introductory Offer. Pass offerId to apply an active compatible Offer directly, or cardPromotionId to preselect a card-eligible Promotional Offer for the initial checkout when card promotions are enabled for the organization. For the initial checkout, provider accepts either a processor name or an exact payment connection ID. When the price's free trial requires no payment method, the subscription starts trialing right away with no checkout (checkoutUrl null, hasPaymentMethod false); it cannot be combined with offerId, promoCode, cardPromotionId, provider or paymentMethodTypes, and an organization that cannot charge yet receives 403. When the customer already has a past_due subscription, the 409 error details carry its subscriptionId, its status and, while its renewal is unpaid, a recoveryUrl where the customer can pay it.
      */
     public CreatedSubscription create(CreateSubscriptionParams params) {
         return http.post("/subscriptions", buildBody(
@@ -325,9 +331,9 @@ public class SubscriptionsResource {
                 "promo_code", params.getPromoCode(),
                 "custom_trial_days", params.getCustomTrialDays(),
                 "skip_trial", params.getSkipTrial(),
+                "card_promotion_id", params.getCardPromotionId(),
                 "plan_id", params.getPlanId(),
-                "plan_code", params.getPlanCode(),
-                "card_promotion_id", params.getCardPromotionId()
+                "plan_code", params.getPlanCode()
         ), params.getIdempotencyKey(), new TypeReference<CreatedSubscription>() {}).getData();
     }
 }

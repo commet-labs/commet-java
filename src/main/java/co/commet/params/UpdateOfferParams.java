@@ -12,6 +12,8 @@ public final class UpdateOfferParams {
     private final String startsAt;
     private final String endsAt;
     private final Boolean active;
+    private final List<String> planIds;
+    private final String billingInterval;
     private final String idempotencyKey;
 
     private UpdateOfferParams(Builder builder) {
@@ -21,6 +23,8 @@ public final class UpdateOfferParams {
         this.startsAt = builder.startsAt;
         this.endsAt = builder.endsAt;
         this.active = builder.active;
+        this.planIds = builder.planIds;
+        this.billingInterval = builder.billingInterval;
         this.idempotencyKey = builder.idempotencyKey;
     }
 
@@ -34,6 +38,8 @@ public final class UpdateOfferParams {
     public String getStartsAt() { return startsAt; }
     public String getEndsAt() { return endsAt; }
     public Boolean getActive() { return active; }
+    public List<String> getPlanIds() { return planIds; }
+    public String getBillingInterval() { return billingInterval; }
     public String getIdempotencyKey() { return idempotencyKey; }
 
     public static final class Builder {
@@ -44,6 +50,8 @@ public final class UpdateOfferParams {
         private String startsAt;
         private String endsAt;
         private Boolean active;
+        private List<String> planIds;
+        private String billingInterval;
         private String idempotencyKey;
 
         private Builder(String name, List<UpdateOfferParamsPhasesItem> phases) {
@@ -68,6 +76,16 @@ public final class UpdateOfferParams {
 
         public Builder active(Boolean active) {
             this.active = active;
+            return this;
+        }
+
+        public Builder planIds(List<String> planIds) {
+            this.planIds = planIds;
+            return this;
+        }
+
+        public Builder billingInterval(String billingInterval) {
+            this.billingInterval = billingInterval;
             return this;
         }
 

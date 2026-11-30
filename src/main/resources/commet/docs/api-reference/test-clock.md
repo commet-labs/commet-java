@@ -42,13 +42,8 @@ Starts a durable run that moves the test clock forward and processes every billi
 
 ### Parameters
 
-- `advanceDays` (`Long`, optional)
-- `frozenTime` (`String`, optional)
-
-### Valid parameter combinations
-
-- `advanceDays`
-- `frozenTime`
+- `advanceDays` (`Long`, optional) — Required unless `frozenTime` is sent. Cannot be combined with `frozenTime`.
+- `frozenTime` (`String`, optional) — Required unless `advanceDays` is sent. Cannot be combined with `advanceDays`.
 
 ### Request options
 

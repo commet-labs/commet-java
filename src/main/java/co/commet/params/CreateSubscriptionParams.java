@@ -21,9 +21,9 @@ public final class CreateSubscriptionParams {
     private final String promoCode;
     private final Long customTrialDays;
     private final Boolean skipTrial;
+    private final String cardPromotionId;
     private final String planId;
     private final String planCode;
-    private final String cardPromotionId;
     private final String idempotencyKey;
 
     private CreateSubscriptionParams(Builder builder) {
@@ -43,9 +43,9 @@ public final class CreateSubscriptionParams {
         this.promoCode = builder.promoCode;
         this.customTrialDays = builder.customTrialDays;
         this.skipTrial = builder.skipTrial;
+        this.cardPromotionId = builder.cardPromotionId;
         this.planId = builder.planId;
         this.planCode = builder.planCode;
-        this.cardPromotionId = builder.cardPromotionId;
         this.idempotencyKey = builder.idempotencyKey;
     }
 
@@ -69,9 +69,9 @@ public final class CreateSubscriptionParams {
     public String getPromoCode() { return promoCode; }
     public Long getCustomTrialDays() { return customTrialDays; }
     public Boolean getSkipTrial() { return skipTrial; }
+    public String getCardPromotionId() { return cardPromotionId; }
     public String getPlanId() { return planId; }
     public String getPlanCode() { return planCode; }
-    public String getCardPromotionId() { return cardPromotionId; }
     public String getIdempotencyKey() { return idempotencyKey; }
 
     public static final class Builder {
@@ -92,9 +92,9 @@ public final class CreateSubscriptionParams {
         private String promoCode;
         private Long customTrialDays;
         private Boolean skipTrial;
+        private String cardPromotionId;
         private String planId;
         private String planCode;
-        private String cardPromotionId;
         private String idempotencyKey;
 
         private Builder(String customerId) {
@@ -176,6 +176,11 @@ public final class CreateSubscriptionParams {
             return this;
         }
 
+        public Builder cardPromotionId(String cardPromotionId) {
+            this.cardPromotionId = cardPromotionId;
+            return this;
+        }
+
         public Builder planId(String planId) {
             this.planId = planId;
             return this;
@@ -183,11 +188,6 @@ public final class CreateSubscriptionParams {
 
         public Builder planCode(String planCode) {
             this.planCode = planCode;
-            return this;
-        }
-
-        public Builder cardPromotionId(String cardPromotionId) {
-            this.cardPromotionId = cardPromotionId;
             return this;
         }
 

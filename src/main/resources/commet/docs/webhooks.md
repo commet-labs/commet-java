@@ -143,6 +143,7 @@ Fired when a subscription changes from one plan to another, including upgrades, 
 - `credit` (`Double`)
 - `charge` (`Double`)
 - `totalCharged` (`Double`)
+- `cancelReason` (`String`)
 
 ## subscription.cancellation_scheduled
 
@@ -176,6 +177,7 @@ Fired when a plan change (downgrade or shorter interval) is scheduled for the en
 - `billingInterval` (`String`)
 - `scheduledBillingInterval` (`String`)
 - `effectiveAt` (`String`)
+- `cancelReason` (`String`)
 
 ## subscription.plan_change_revoked
 

@@ -1,34 +1,17 @@
 package co.commet.models;
 
-import com.fasterxml.jackson.core.JsonParser;
-import com.fasterxml.jackson.databind.DeserializationContext;
-import com.fasterxml.jackson.databind.JsonDeserializer;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
-import java.io.IOException;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import java.util.List;
 
-@JsonDeserialize(using = UpdateOfferParamsPhasesItem.Deserializer.class)
-public interface UpdateOfferParamsPhasesItem {
-    final class Deserializer extends JsonDeserializer<UpdateOfferParamsPhasesItem> {
-        @Override
-        public UpdateOfferParamsPhasesItem deserialize(JsonParser parser, DeserializationContext context) throws IOException {
-            ObjectMapper mapper = (ObjectMapper) parser.getCodec();
-            JsonNode node = mapper.readTree(parser);
-            JsonNode discriminator = node.get("type");
-            if (discriminator != null) {
-                switch (discriminator.asText()) {
-                    case "percentage":
-                        return mapper.treeToValue(node, UpdateOfferParamsPhasesItemVariant1.class);
-                    case "amount_off":
-                        return mapper.treeToValue(node, UpdateOfferParamsPhasesItemVariant2.class);
-                    case "fixed_price":
-                        return mapper.treeToValue(node, UpdateOfferParamsPhasesItemVariant3.class);
-                    default:
-                        break;
-                }
-            }
-            return mapper.treeToValue(node, UpdateOfferParamsPhasesItemVariant1.class);
-        }
-    }
-}
+@JsonIgnoreProperties(ignoreUnknown = true)
+public record UpdateOfferParamsPhasesItem(
+        @JsonProperty("type") String type,
+        @JsonInclude(JsonInclude.Include.ALWAYS)
+        @JsonProperty("duration_cycles") Long durationCycles,
+        @JsonProperty("duration_interval") String durationInterval,
+        @JsonProperty("percentage") Long percentage,
+        @JsonProperty("amounts") List<UpdateOfferParamsPhasesItemAmountsItem> amounts,
+        @JsonProperty("prices") List<UpdateOfferParamsPhasesItemPricesItem> prices
+) {}

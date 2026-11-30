@@ -8,16 +8,16 @@ public final class PublishPlanDraftParams {
     private final String publishAs;
     private final String move;
     private final List<PublishPlanDraftParamsChangesItem> changes;
-    private final Boolean preview;
     private final String experimentCode;
+    private final Boolean preview;
     private final String idempotencyKey;
 
     private PublishPlanDraftParams(Builder builder) {
         this.publishAs = builder.publishAs;
         this.move = builder.move;
         this.changes = builder.changes;
-        this.preview = builder.preview;
         this.experimentCode = builder.experimentCode;
+        this.preview = builder.preview;
         this.idempotencyKey = builder.idempotencyKey;
     }
 
@@ -28,8 +28,8 @@ public final class PublishPlanDraftParams {
     public String getPublishAs() { return publishAs; }
     public String getMove() { return move; }
     public List<PublishPlanDraftParamsChangesItem> getChanges() { return changes; }
-    public Boolean getPreview() { return preview; }
     public String getExperimentCode() { return experimentCode; }
+    public Boolean getPreview() { return preview; }
     public String getIdempotencyKey() { return idempotencyKey; }
 
     public static final class Builder {
@@ -37,8 +37,8 @@ public final class PublishPlanDraftParams {
         private final String publishAs;
         private String move;
         private List<PublishPlanDraftParamsChangesItem> changes;
-        private Boolean preview;
         private String experimentCode;
+        private Boolean preview;
         private String idempotencyKey;
 
         private Builder(String publishAs) {
@@ -55,13 +55,13 @@ public final class PublishPlanDraftParams {
             return this;
         }
 
-        public Builder preview(Boolean preview) {
-            this.preview = preview;
+        public Builder experimentCode(String experimentCode) {
+            this.experimentCode = experimentCode;
             return this;
         }
 
-        public Builder experimentCode(String experimentCode) {
-            this.experimentCode = experimentCode;
+        public Builder preview(Boolean preview) {
+            this.preview = preview;
             return this;
         }
 

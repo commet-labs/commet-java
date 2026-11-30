@@ -37,7 +37,9 @@ public class OffersResource {
                 "metadata", params.getMetadata(),
                 "starts_at", params.getStartsAt(),
                 "ends_at", params.getEndsAt(),
-                "active", params.getActive()
+                "active", params.getActive(),
+                "plan_ids", params.getPlanIds(),
+                "billing_interval", params.getBillingInterval()
         ), params.getIdempotencyKey(), new TypeReference<Offer>() {}).getData();
     }
 
@@ -60,7 +62,7 @@ public class OffersResource {
     }
 
     /**
-     * Create reusable offer terms without assigning a plan, price, eligibility rule, or distribution channel.
+     * Create reusable offer terms. An offer applies to any plan and billing interval unless `planIds` or `billingInterval` limit it.
      */
     public Offer create(CreateOfferParams params) {
         return http.post("/offers", buildBody(
@@ -69,7 +71,9 @@ public class OffersResource {
                 "metadata", params.getMetadata(),
                 "starts_at", params.getStartsAt(),
                 "ends_at", params.getEndsAt(),
-                "active", params.getActive()
+                "active", params.getActive(),
+                "plan_ids", params.getPlanIds(),
+                "billing_interval", params.getBillingInterval()
         ), params.getIdempotencyKey(), new TypeReference<Offer>() {}).getData();
     }
 }

@@ -8,18 +8,18 @@ public final class CreatePlanMoveParams {
     private final String toVersionId;
     private final String effective;
     private final List<String> subscriptionIds;
+    private final String fromVersionId;
     private final List<CreatePlanMoveParamsChangesItem> changes;
     private final Boolean preview;
-    private final String fromVersionId;
     private final String idempotencyKey;
 
     private CreatePlanMoveParams(Builder builder) {
         this.toVersionId = builder.toVersionId;
         this.effective = builder.effective;
         this.subscriptionIds = builder.subscriptionIds;
+        this.fromVersionId = builder.fromVersionId;
         this.changes = builder.changes;
         this.preview = builder.preview;
-        this.fromVersionId = builder.fromVersionId;
         this.idempotencyKey = builder.idempotencyKey;
     }
 
@@ -30,9 +30,9 @@ public final class CreatePlanMoveParams {
     public String getToVersionId() { return toVersionId; }
     public String getEffective() { return effective; }
     public List<String> getSubscriptionIds() { return subscriptionIds; }
+    public String getFromVersionId() { return fromVersionId; }
     public List<CreatePlanMoveParamsChangesItem> getChanges() { return changes; }
     public Boolean getPreview() { return preview; }
-    public String getFromVersionId() { return fromVersionId; }
     public String getIdempotencyKey() { return idempotencyKey; }
 
     public static final class Builder {
@@ -40,9 +40,9 @@ public final class CreatePlanMoveParams {
         private final String toVersionId;
         private final String effective;
         private List<String> subscriptionIds;
+        private String fromVersionId;
         private List<CreatePlanMoveParamsChangesItem> changes;
         private Boolean preview;
-        private String fromVersionId;
         private String idempotencyKey;
 
         private Builder(String toVersionId, String effective) {
@@ -55,6 +55,11 @@ public final class CreatePlanMoveParams {
             return this;
         }
 
+        public Builder fromVersionId(String fromVersionId) {
+            this.fromVersionId = fromVersionId;
+            return this;
+        }
+
         public Builder changes(List<CreatePlanMoveParamsChangesItem> changes) {
             this.changes = changes;
             return this;
@@ -62,11 +67,6 @@ public final class CreatePlanMoveParams {
 
         public Builder preview(Boolean preview) {
             this.preview = preview;
-            return this;
-        }
-
-        public Builder fromVersionId(String fromVersionId) {
-            this.fromVersionId = fromVersionId;
             return this;
         }
 

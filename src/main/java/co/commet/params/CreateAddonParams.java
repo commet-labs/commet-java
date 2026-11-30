@@ -4,10 +4,10 @@ import java.util.List;
 
 public final class CreateAddonParams {
 
+    private final String consumptionModel;
     private final String name;
     private final long basePrice;
     private final String featureId;
-    private final String consumptionModel;
     private final String description;
     private final List<String> planIds;
     private final Long includedUnits;
@@ -16,10 +16,10 @@ public final class CreateAddonParams {
     private final String idempotencyKey;
 
     private CreateAddonParams(Builder builder) {
+        this.consumptionModel = builder.consumptionModel;
         this.name = builder.name;
         this.basePrice = builder.basePrice;
         this.featureId = builder.featureId;
-        this.consumptionModel = builder.consumptionModel;
         this.description = builder.description;
         this.planIds = builder.planIds;
         this.includedUnits = builder.includedUnits;
@@ -28,14 +28,14 @@ public final class CreateAddonParams {
         this.idempotencyKey = builder.idempotencyKey;
     }
 
-    public static Builder builder(String name, long basePrice, String featureId, String consumptionModel) {
-        return new Builder(name, basePrice, featureId, consumptionModel);
+    public static Builder builder(String consumptionModel, String name, long basePrice, String featureId) {
+        return new Builder(consumptionModel, name, basePrice, featureId);
     }
 
+    public String getConsumptionModel() { return consumptionModel; }
     public String getName() { return name; }
     public long getBasePrice() { return basePrice; }
     public String getFeatureId() { return featureId; }
-    public String getConsumptionModel() { return consumptionModel; }
     public String getDescription() { return description; }
     public List<String> getPlanIds() { return planIds; }
     public Long getIncludedUnits() { return includedUnits; }
@@ -45,10 +45,10 @@ public final class CreateAddonParams {
 
     public static final class Builder {
 
+        private final String consumptionModel;
         private final String name;
         private final long basePrice;
         private final String featureId;
-        private final String consumptionModel;
         private String description;
         private List<String> planIds;
         private Long includedUnits;
@@ -56,11 +56,11 @@ public final class CreateAddonParams {
         private Long creditCost;
         private String idempotencyKey;
 
-        private Builder(String name, long basePrice, String featureId, String consumptionModel) {
+        private Builder(String consumptionModel, String name, long basePrice, String featureId) {
+            this.consumptionModel = consumptionModel;
             this.name = name;
             this.basePrice = basePrice;
             this.featureId = featureId;
-            this.consumptionModel = consumptionModel;
         }
 
         public Builder description(String description) {

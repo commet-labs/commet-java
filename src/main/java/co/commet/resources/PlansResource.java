@@ -70,8 +70,8 @@ public class PlansResource {
                 "publish_as", params.getPublishAs(),
                 "move", params.getMove(),
                 "changes", params.getChanges(),
-                "preview", params.getPreview(),
-                "experiment_code", params.getExperimentCode()
+                "experiment_code", params.getExperimentCode(),
+                "preview", params.getPreview()
         ), params.getIdempotencyKey(), new TypeReference<PlanDraftPublication>() {}).getData();
     }
 
@@ -244,11 +244,11 @@ public class PlansResource {
     public PlanMove createMove(String id, CreatePlanMoveParams params) {
         return http.post("/plans/" + id + "/moves", buildBody(
                 "subscription_ids", params.getSubscriptionIds(),
+                "from_version_id", params.getFromVersionId(),
                 "to_version_id", params.getToVersionId(),
                 "effective", params.getEffective(),
                 "changes", params.getChanges(),
-                "preview", params.getPreview(),
-                "from_version_id", params.getFromVersionId()
+                "preview", params.getPreview()
         ), params.getIdempotencyKey(), new TypeReference<PlanMove>() {}).getData();
     }
 

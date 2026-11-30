@@ -2,19 +2,23 @@ package co.commet.params;
 
 public final class ChangePlanParams {
 
-    private final String newPlanId;
     private final String newBillingInterval;
     private final String successUrl;
     private final String offerId;
     private final String promoCode;
+    private final String newPlanId;
+    private final String planCode;
+    private final String planVersionId;
     private final String idempotencyKey;
 
     private ChangePlanParams(Builder builder) {
-        this.newPlanId = builder.newPlanId;
         this.newBillingInterval = builder.newBillingInterval;
         this.successUrl = builder.successUrl;
         this.offerId = builder.offerId;
         this.promoCode = builder.promoCode;
+        this.newPlanId = builder.newPlanId;
+        this.planCode = builder.planCode;
+        this.planVersionId = builder.planVersionId;
         this.idempotencyKey = builder.idempotencyKey;
     }
 
@@ -22,28 +26,27 @@ public final class ChangePlanParams {
         return new Builder();
     }
 
-    public String getNewPlanId() { return newPlanId; }
     public String getNewBillingInterval() { return newBillingInterval; }
     public String getSuccessUrl() { return successUrl; }
     public String getOfferId() { return offerId; }
     public String getPromoCode() { return promoCode; }
+    public String getNewPlanId() { return newPlanId; }
+    public String getPlanCode() { return planCode; }
+    public String getPlanVersionId() { return planVersionId; }
     public String getIdempotencyKey() { return idempotencyKey; }
 
     public static final class Builder {
 
-        private String newPlanId;
         private String newBillingInterval;
         private String successUrl;
         private String offerId;
         private String promoCode;
+        private String newPlanId;
+        private String planCode;
+        private String planVersionId;
         private String idempotencyKey;
 
         private Builder() {
-        }
-
-        public Builder newPlanId(String newPlanId) {
-            this.newPlanId = newPlanId;
-            return this;
         }
 
         public Builder newBillingInterval(String newBillingInterval) {
@@ -63,6 +66,21 @@ public final class ChangePlanParams {
 
         public Builder promoCode(String promoCode) {
             this.promoCode = promoCode;
+            return this;
+        }
+
+        public Builder newPlanId(String newPlanId) {
+            this.newPlanId = newPlanId;
+            return this;
+        }
+
+        public Builder planCode(String planCode) {
+            this.planCode = planCode;
+            return this;
+        }
+
+        public Builder planVersionId(String planVersionId) {
+            this.planVersionId = planVersionId;
             return this;
         }
 

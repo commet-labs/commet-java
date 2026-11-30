@@ -74,12 +74,12 @@ public class AddonsResource {
      */
     public Addon create(CreateAddonParams params) {
         return http.post("/addons", buildBody(
+                "consumption_model", params.getConsumptionModel(),
                 "name", params.getName(),
                 "description", params.getDescription(),
                 "base_price", params.getBasePrice(),
                 "feature_id", params.getFeatureId(),
                 "plan_ids", params.getPlanIds(),
-                "consumption_model", params.getConsumptionModel(),
                 "included_units", params.getIncludedUnits(),
                 "overage_rate", params.getOverageRate(),
                 "credit_cost", params.getCreditCost()
