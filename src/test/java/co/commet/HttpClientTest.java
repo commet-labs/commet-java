@@ -14,6 +14,18 @@ import static org.junit.jupiter.api.Assertions.*;
 class HttpClientTest {
 
     @Test
+    void baseUrlComesFromTheOptionThenTheEnvironmentThenProduction() {
+        assertEquals("http://127.0.0.1:4000",
+            CommetHttpClient.resolveBaseUrl("http://127.0.0.1:4000/ignored", "http://localhost:3015"));
+        assertEquals("http://localhost:3015",
+            CommetHttpClient.resolveBaseUrl(null, "http://localhost:3015/"));
+        assertEquals("https://commet.co", CommetHttpClient.resolveBaseUrl(null, null));
+        assertEquals("https://commet.co", CommetHttpClient.resolveBaseUrl("", ""));
+        assertThrows(IllegalArgumentException.class,
+            () -> CommetHttpClient.resolveBaseUrl("localhost:3015", null));
+    }
+
+    @Test
     void requestSerializationPreservesPermissionsAndRequiredNull() throws Exception {
         try (CommetHttpClient http = new CommetHttpClient("rk_test", Duration.ofSeconds(1), 0, false)) {
             var mapper = http.getObjectMapper();

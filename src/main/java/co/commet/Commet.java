@@ -12,8 +12,8 @@ public class Commet extends GeneratedResources implements AutoCloseable {
     private final Webhooks webhooks;
 
     private Commet(String apiKey, Duration timeout, int retries, boolean telemetry, String apiVersion,
-                   boolean debug) {
-        super(buildHttpClient(apiKey, timeout, retries, telemetry, apiVersion, debug));
+                   boolean debug, String baseUrl) {
+        super(buildHttpClient(apiKey, timeout, retries, telemetry, apiVersion, debug, baseUrl));
 
         this.webhooks = new Webhooks(httpClient);
 
@@ -21,14 +21,15 @@ public class Commet extends GeneratedResources implements AutoCloseable {
     }
 
     private static CommetHttpClient buildHttpClient(String apiKey, Duration timeout, int retries,
-                                                    boolean telemetry, String apiVersion, boolean debug) {
+                                                    boolean telemetry, String apiVersion, boolean debug,
+                                                    String baseUrl) {
         if (apiKey == null || apiKey.isEmpty()) {
             throw new IllegalArgumentException("Commet SDK: API key is required");
         }
         if (!apiKey.startsWith("ck_") && !apiKey.startsWith("rk_")) {
             throw new IllegalArgumentException("Commet SDK: Invalid API key format. Expected prefix ck_ or rk_");
         }
-        return new CommetHttpClient(apiKey, timeout, retries, telemetry, apiVersion, debug);
+        return new CommetHttpClient(apiKey, timeout, retries, telemetry, apiVersion, debug, baseUrl);
     }
 
     public static Builder builder() {
@@ -48,6 +49,7 @@ public class Commet extends GeneratedResources implements AutoCloseable {
 
         private String apiKey;
         private String apiVersion;
+        private String baseUrl;
         private Duration timeout = Duration.ofSeconds(30);
         private int retries = 3;
         private boolean telemetry = true;
@@ -80,13 +82,18 @@ public class Commet extends GeneratedResources implements AutoCloseable {
             return this;
         }
 
+        public Builder baseUrl(String baseUrl) {
+            this.baseUrl = baseUrl;
+            return this;
+        }
+
         public Builder debug(boolean debug) {
             this.debug = debug;
             return this;
         }
 
         public Commet build() {
-            return new Commet(apiKey, timeout, retries, telemetry, apiVersion, debug);
+            return new Commet(apiKey, timeout, retries, telemetry, apiVersion, debug, baseUrl);
         }
     }
 }
