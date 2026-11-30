@@ -4,7 +4,7 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 @JsonIgnoreProperties(ignoreUnknown = true)
-public record CreateOfferParamsPhasesItemVariant2AmountsItem(
+public record UpdateOfferParamsPhasesItemPricesItem(
         @JsonProperty("currency") String currency,
         @JsonProperty("amount") long amount
 ) {}

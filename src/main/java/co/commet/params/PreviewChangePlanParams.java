@@ -2,40 +2,47 @@ package co.commet.params;
 
 public final class PreviewChangePlanParams {
 
-    private final String planId;
     private final String billingInterval;
     private final String offerId;
     private final String promoCode;
+    private final String planId;
+    private final String planCode;
+    private final String planVersionId;
     private final String idempotencyKey;
 
     private PreviewChangePlanParams(Builder builder) {
-        this.planId = builder.planId;
         this.billingInterval = builder.billingInterval;
         this.offerId = builder.offerId;
         this.promoCode = builder.promoCode;
+        this.planId = builder.planId;
+        this.planCode = builder.planCode;
+        this.planVersionId = builder.planVersionId;
         this.idempotencyKey = builder.idempotencyKey;
     }
 
-    public static Builder builder(String planId) {
-        return new Builder(planId);
+    public static Builder builder() {
+        return new Builder();
     }
 
-    public String getPlanId() { return planId; }
     public String getBillingInterval() { return billingInterval; }
     public String getOfferId() { return offerId; }
     public String getPromoCode() { return promoCode; }
+    public String getPlanId() { return planId; }
+    public String getPlanCode() { return planCode; }
+    public String getPlanVersionId() { return planVersionId; }
     public String getIdempotencyKey() { return idempotencyKey; }
 
     public static final class Builder {
 
-        private final String planId;
         private String billingInterval;
         private String offerId;
         private String promoCode;
+        private String planId;
+        private String planCode;
+        private String planVersionId;
         private String idempotencyKey;
 
-        private Builder(String planId) {
-            this.planId = planId;
+        private Builder() {
         }
 
         public Builder billingInterval(String billingInterval) {
@@ -50,6 +57,21 @@ public final class PreviewChangePlanParams {
 
         public Builder promoCode(String promoCode) {
             this.promoCode = promoCode;
+            return this;
+        }
+
+        public Builder planId(String planId) {
+            this.planId = planId;
+            return this;
+        }
+
+        public Builder planCode(String planCode) {
+            this.planCode = planCode;
+            return this;
+        }
+
+        public Builder planVersionId(String planVersionId) {
+            this.planVersionId = planVersionId;
             return this;
         }
 

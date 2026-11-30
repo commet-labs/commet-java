@@ -35,17 +35,12 @@ Track a usage event for a metered feature. Deducts from balance/credits if appli
 - `eventId` (`String`, optional)
 - `timestamp` (`String`, optional)
 - `properties` (`List<TrackUsageParamsPropertiesItem>`, optional)
-- `model` (`String`, optional)
-- `inputTokens` (`Long`, optional)
-- `outputTokens` (`Long`, optional)
-- `value` (`Double`, optional)
-- `cacheReadTokens` (`Long`, optional)
-- `cacheWriteTokens` (`Long`, optional)
-
-### Valid parameter combinations
-
-- `featureCode` + `customerId` + `model` + `inputTokens` + `outputTokens`
-- `featureCode` + `customerId`
+- `model` (`String`, optional) — Required when `inputTokens`, `outputTokens`, `cacheReadTokens` or `cacheWriteTokens` is sent. Cannot be combined with `value`.
+- `inputTokens` (`Long`, optional) — Required when `model`, `outputTokens`, `cacheReadTokens` or `cacheWriteTokens` is sent. Cannot be combined with `value`.
+- `outputTokens` (`Long`, optional) — Required when `model`, `inputTokens`, `cacheReadTokens` or `cacheWriteTokens` is sent. Cannot be combined with `value`.
+- `value` (`Double`, optional) — Defaults to `1` unless `model` is sent. Cannot be combined with `model`, `inputTokens`, `outputTokens`, `cacheReadTokens` or `cacheWriteTokens`.
+- `cacheReadTokens` (`Long`, optional) — Requires `model`, `inputTokens` and `outputTokens`. Cannot be combined with `value`.
+- `cacheWriteTokens` (`Long`, optional) — Requires `model`, `inputTokens` and `outputTokens`. Cannot be combined with `value`.
 
 ### Request options
 

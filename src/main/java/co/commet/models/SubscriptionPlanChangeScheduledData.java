@@ -12,5 +12,6 @@ public record SubscriptionPlanChangeScheduledData(
         @JsonProperty("scheduledPlan") WebhookPlanRef scheduledPlan,
         @JsonProperty("billingInterval") String billingInterval,
         @JsonProperty("scheduledBillingInterval") String scheduledBillingInterval,
-        @JsonProperty("effectiveAt") String effectiveAt
+        @JsonProperty("effectiveAt") String effectiveAt,
+        @JsonProperty("cancelReason") String cancelReason
 ) {}

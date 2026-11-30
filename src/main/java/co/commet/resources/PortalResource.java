@@ -22,8 +22,8 @@ public class PortalResource {
     public PortalAccess getUrl(RequestPortalAccessParams params) {
         return http.post("/portal/sessions", buildBody(
                 "email", params.getEmail(),
-                "return_url", params.getReturnUrl(),
-                "customer_id", params.getCustomerId()
+                "customer_id", params.getCustomerId(),
+                "return_url", params.getReturnUrl()
         ), params.getIdempotencyKey(), new TypeReference<PortalAccess>() {}).getData();
     }
 }

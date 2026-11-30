@@ -163,7 +163,7 @@ Generated from Commet API version `2026-08-27`.
 ### AddPlanFeatureParamsOverage
 
 - `enabled` (`Boolean`, optional)
-- `unitPrice` (`Long`, optional)
+- `unitPrice` (`Long`, optional) — Must be above 0 when `enabled` is true, `pricingMode` is `fixed` and the plan is metered or balance.
 
 ### AddPlanPriceParamsMarketPricesItem
 
@@ -209,7 +209,7 @@ Generated from Commet API version `2026-08-27`.
 ### BalanceTopup
 
 - `amount` (`Long`, required)
-- `status` (`String`, required) — `succeeded` when the payment was confirmed and the balance was added. `processing` when the payment method confirms later: the balance is added once the payment is confirmed, and nothing is added if it is declined. `requires_checkout` when the subscription has no saved payment method and `successUrl` was sent: the balance is added once the customer pays at `checkoutUrl`.
+- `status` (`String`, required) — `succeeded` when the payment was confirmed and the balance was added. `processing` when the payment method confirms later: the balance is added once the payment is confirmed, and nothing is added if it is declined. `requires_checkout` when `successUrl` was sent and the subscription has no saved payment method or the saved one was declined: the balance is added once the customer pays at `checkoutUrl`.
 - `checkoutUrl` (`String`, optional) — Hosted checkout where the customer pays the purchase and saves the payment method. Present only when `status` is `requires_checkout`.
 - `object` (`String`, required)
 - `livemode` (`Boolean`, required)
@@ -251,25 +251,25 @@ Generated from Commet API version `2026-08-27`.
 
 ### CreateApiKeyParamsPermissions
 
-- `customer` (`List<String>`, optional)
-- `subscription` (`List<String>`, optional)
-- `invoice` (`List<String>`, optional)
-- `usage` (`List<String>`, optional)
-- `seat` (`List<String>`, optional)
-- `plan` (`List<String>`, optional)
-- `plan_group` (`List<String>`, optional)
-- `feature` (`List<String>`, optional)
-- `addon` (`List<String>`, optional)
-- `credit_pack` (`List<String>`, optional)
-- `offer` (`List<String>`, optional)
-- `promo_code` (`List<String>`, optional)
-- `market_group` (`List<String>`, optional)
-- `payment` (`List<String>`, optional)
-- `transaction` (`List<String>`, optional)
-- `payout` (`List<String>`, optional)
-- `test_clock` (`List<String>`, optional)
-- `organization` (`List<String>`, optional)
-- `api_key` (`List<String>`, optional)
+- `customer` (`List<String>`, optional) — Empty for no access, `read` to read, or `read` and `write`, in either order, to read and write. `write` requires `read`.
+- `subscription` (`List<String>`, optional) — Empty for no access, `read` to read, or `read` and `write`, in either order, to read and write. `write` requires `read`.
+- `invoice` (`List<String>`, optional) — Empty for no access, `read` to read, or `read` and `write`, in either order, to read and write. `write` requires `read`.
+- `usage` (`List<String>`, optional) — Empty for no access, `read` to read, or `read` and `write`, in either order, to read and write. `write` requires `read`.
+- `seat` (`List<String>`, optional) — Empty for no access, `read` to read, or `read` and `write`, in either order, to read and write. `write` requires `read`.
+- `plan` (`List<String>`, optional) — Empty for no access, `read` to read, or `read` and `write`, in either order, to read and write. `write` requires `read`.
+- `plan_group` (`List<String>`, optional) — Empty for no access, `read` to read, or `read` and `write`, in either order, to read and write. `write` requires `read`.
+- `feature` (`List<String>`, optional) — Empty for no access, `read` to read, or `read` and `write`, in either order, to read and write. `write` requires `read`.
+- `addon` (`List<String>`, optional) — Empty for no access, `read` to read, or `read` and `write`, in either order, to read and write. `write` requires `read`.
+- `credit_pack` (`List<String>`, optional) — Empty for no access, `read` to read, or `read` and `write`, in either order, to read and write. `write` requires `read`.
+- `offer` (`List<String>`, optional) — Empty for no access, `read` to read, or `read` and `write`, in either order, to read and write. `write` requires `read`.
+- `promo_code` (`List<String>`, optional) — Empty for no access, `read` to read, or `read` and `write`, in either order, to read and write. `write` requires `read`.
+- `market_group` (`List<String>`, optional) — Empty for no access, `read` to read, or `read` and `write`, in either order, to read and write. `write` requires `read`.
+- `payment` (`List<String>`, optional) — Empty for no access, `read` to read, or `read` and `write`, in either order, to read and write. `write` requires `read`.
+- `transaction` (`List<String>`, optional) — Empty for no access, `read` to read, or `read` and `write`, in either order, to read and write. `write` requires `read`.
+- `payout` (`List<String>`, optional) — Empty for no access, `read` to read, or `read` and `write`, in either order, to read and write. `write` requires `read`.
+- `test_clock` (`List<String>`, optional) — Empty for no access, `read` to read, or `read` and `write`, in either order, to read and write. `write` requires `read`.
+- `organization` (`List<String>`, optional) — Empty for no access, `read` to read, or `read` and `write`, in either order, to read and write. `write` requires `read`.
+- `api_key` (`List<String>`, optional) — Empty for no access, `read` to read, or `read` and `write`, in either order, to read and write. `write` requires `read`.
 
 ### CreateCustomerParamsAddress
 
@@ -395,45 +395,19 @@ Discriminator: `status`
 
 ### CreateOfferParamsPhasesItem
 
-Variants:
-
-- `CreateOfferParamsPhasesItemVariant1`
-- `CreateOfferParamsPhasesItemVariant2`
-- `CreateOfferParamsPhasesItemVariant3`
-
-Discriminator: `type`
-
-- `"percentage"` → `CreateOfferParamsPhasesItemVariant1`
-- `"amount_off"` → `CreateOfferParamsPhasesItemVariant2`
-- `"fixed_price"` → `CreateOfferParamsPhasesItemVariant3`
-
-### CreateOfferParamsPhasesItemVariant1
-
 - `type` (`String`, required)
-- `durationCycles` (`Long | null`, required)
+- `durationCycles` (`Long | null`, required) — Cycles the phase lasts. `null` for a phase that never ends, which must be the last phase.
 - `durationInterval` (`String | null`, optional) — Unit the phase duration is counted in. Only a fixed-price phase may set it, because its amount is declared rather than derived from the plan. Defaults to the plan's own billing interval.
-- `percentage` (`Long`, required) — Discount in basis points. 5000 means 50%.
+- `percentage` (`Long`, optional) — Discount in basis points. 5000 means 50%. Required when `type` is `percentage`. Ignored when `type` is `amount_off` or `fixed_price`.
+- `amounts` (`List<CreateOfferParamsPhasesItemAmountsItem>`, optional) — Each currency at most once, including a USD value. Each amount off is greater than 0. Required when `type` is `amount_off`. Ignored when `type` is `percentage` or `fixed_price`.
+- `prices` (`List<CreateOfferParamsPhasesItemPricesItem>`, optional) — Each currency at most once, including a USD value. Each price meets its currency's minimum charge, unless every price is 0 (a gifted phase). Required when `type` is `fixed_price`. Ignored when `type` is `percentage` or `amount_off`.
 
-### CreateOfferParamsPhasesItemVariant2
-
-- `type` (`String`, required)
-- `durationCycles` (`Long | null`, required)
-- `durationInterval` (`String | null`, optional) — Unit the phase duration is counted in. Only a fixed-price phase may set it, because its amount is declared rather than derived from the plan. Defaults to the plan's own billing interval.
-- `amounts` (`List<CreateOfferParamsPhasesItemVariant2AmountsItem>`, required)
-
-### CreateOfferParamsPhasesItemVariant2AmountsItem
+### CreateOfferParamsPhasesItemAmountsItem
 
 - `currency` (`String`, required)
 - `amount` (`Long`, required) — Amount in the currency's minor unit (for example, cents for USD).
 
-### CreateOfferParamsPhasesItemVariant3
-
-- `type` (`String`, required)
-- `durationCycles` (`Long | null`, required)
-- `durationInterval` (`String | null`, optional) — Unit the phase duration is counted in. Only a fixed-price phase may set it, because its amount is declared rather than derived from the plan. Defaults to the plan's own billing interval.
-- `prices` (`List<CreateOfferParamsPhasesItemVariant3PricesItem>`, required)
-
-### CreateOfferParamsPhasesItemVariant3PricesItem
+### CreateOfferParamsPhasesItemPricesItem
 
 - `currency` (`String`, required)
 - `amount` (`Long`, required) — Amount in the currency's minor unit (for example, cents for USD).
@@ -497,45 +471,13 @@ Discriminator: `type`
 
 ### CreatePlanParamsUnusedPlanBalance
 
-Variants:
-
-- `CreatePlanParamsUnusedPlanBalanceVariant1`
-- `CreatePlanParamsUnusedPlanBalanceVariant2`
-
-Discriminator: `type`
-
-- `"expire"` → `CreatePlanParamsUnusedPlanBalanceVariant1`
-- `"roll_over"` → `CreatePlanParamsUnusedPlanBalanceVariant2`
-
-### CreatePlanParamsUnusedPlanBalanceVariant1
-
-- `type` (`String`, required)
-
-### CreatePlanParamsUnusedPlanBalanceVariant2
-
-- `type` (`String`, required)
-- `maxPlanBalance` (`Long | null`, required) — The most plan balance a subscription holds after a reset, in USD cents, including the balance that reset grants; balance above it expires. At least the included balance of every price. Other currencies convert it with the plan's exchange rate unless the dashboard sets a custom amount for that currency. null means no limit other than the largest storable amount, 2,147,483,647 cents.
+- `type` (`String`, required) — `expire`: each reset replaces unused plan balance with the price's included balance. `roll_over`: unused plan balance rolls over: each reset adds the price's included balance to it.
+- `maxPlanBalance` (`Long | null`, optional) — The most plan balance a subscription holds after a reset, in USD cents, including the balance that reset grants; balance above it expires. At least the included balance of every price. Other currencies convert it with the plan's exchange rate unless the dashboard sets a custom amount for that currency. null means no limit other than the largest storable amount, 2,147,483,647 cents. Required when `type` is `roll_over`. Ignored when `type` is `expire`.
 
 ### CreatePlanParamsUnusedPlanCredits
 
-Variants:
-
-- `CreatePlanParamsUnusedPlanCreditsVariant1`
-- `CreatePlanParamsUnusedPlanCreditsVariant2`
-
-Discriminator: `type`
-
-- `"expire"` → `CreatePlanParamsUnusedPlanCreditsVariant1`
-- `"roll_over"` → `CreatePlanParamsUnusedPlanCreditsVariant2`
-
-### CreatePlanParamsUnusedPlanCreditsVariant1
-
-- `type` (`String`, required)
-
-### CreatePlanParamsUnusedPlanCreditsVariant2
-
-- `type` (`String`, required)
-- `maxPlanCredits` (`Long | null`, required) — The most plan credits a subscription holds after a reset, including the credits that reset grants; credits above it expire. At least the included credits of every price. null means no limit other than the largest storable balance, 2,147,483,647 plan credits.
+- `type` (`String`, required) — `expire`: each reset replaces unused plan credits with the price's included credits. `roll_over`: unused plan credits roll over: each reset adds the price's included credits to them.
+- `maxPlanCredits` (`Long | null`, optional) — The most plan credits a subscription holds after a reset, including the credits that reset grants; credits above it expire. At least the included credits of every price. null means no limit other than the largest storable balance, 2,147,483,647 plan credits. Required when `type` is `roll_over`. Ignored when `type` is `expire`.
 
 ### CreatePlanVersionParamsCurrenciesItem
 
@@ -559,7 +501,7 @@ Discriminator: `type`
 ### CreditGrant
 
 - `credits` (`Long`, required)
-- `status` (`String`, required) — `succeeded` when the payment was confirmed and the credits were added. `processing` when the payment method confirms later: the credits are added once the payment is confirmed, and nothing is added if it is declined. `requires_checkout` when the subscription has no saved payment method and `successUrl` was sent: the credits are added once the customer pays at `checkoutUrl`.
+- `status` (`String`, required) — `succeeded` when the payment was confirmed and the credits were added. `processing` when the payment method confirms later: the credits are added once the payment is confirmed, and nothing is added if it is declined. `requires_checkout` when `successUrl` was sent and the subscription has no saved payment method or the saved one was declined: the credits are added once the customer pays at `checkoutUrl`.
 - `checkoutUrl` (`String`, optional) — Hosted checkout where the customer pays the purchase and saves the payment method. Present only when `status` is `requires_checkout`.
 - `object` (`String`, required)
 - `livemode` (`Boolean`, required)
@@ -1096,6 +1038,8 @@ Variants:
 - `startsAt` (`String | null`, required)
 - `endsAt` (`String | null`, required)
 - `active` (`Boolean`, required)
+- `planIds` (`List<String>`, required) — Plans the offer is limited to. Empty when it applies to any plan.
+- `billingInterval` (`String | null`, required) — Billing interval the offer is limited to. Null when it applies to any interval.
 - `managedBy` (`ManagedBy`, required) — Integration that manages this record, or null when the merchant does. While an integration manages it, its terms change only in that integration and edits answer 409 managed_by_integration.
 - `createdAt` (`String`, required)
 - `updatedAt` (`String`, required)
@@ -2407,7 +2351,7 @@ Discriminator: `type`
 
 ### SetPlanRegionalPricingParamsFeaturesItem
 
-- `featureId` (`String`, required)
+- `featureId` (`String`, required) — The feature's ID (`ftr_…`) or its code.
 - `overageUnitPrice` (`Long`, required)
 
 ### SetPlanRegionalPricingParamsPricesItem
@@ -2465,7 +2409,7 @@ Discriminator: `type`
 ### SubscriptionAddon
 
 - `addonId` (`String`, required)
-- `status` (`String`, required) — `active` when the add-on is active. `processing` when the payment method confirms later: the add-on is activated once the payment is confirmed, and stays inactive if it is declined. `requires_checkout` when the subscription has no saved payment method and `successUrl` was sent: the add-on is activated once the customer pays at `checkoutUrl`.
+- `status` (`String`, required) — `active` when the add-on is active. `processing` when the payment method confirms later: the add-on is activated once the payment is confirmed, and stays inactive if it is declined. `requires_checkout` when `successUrl` was sent and the subscription has no saved payment method or the saved one was declined: the add-on is activated once the customer pays at `checkoutUrl`.
 - `proratedCharge` (`Long`, required)
 - `checkoutUrl` (`String`, optional) — Hosted checkout where the customer pays the purchase and saves the payment method. Present only when `status` is `requires_checkout`.
 - `object` (`String`, required)
@@ -3072,45 +3016,19 @@ Discriminator: `type`
 
 ### UpdateOfferParamsPhasesItem
 
-Variants:
-
-- `UpdateOfferParamsPhasesItemVariant1`
-- `UpdateOfferParamsPhasesItemVariant2`
-- `UpdateOfferParamsPhasesItemVariant3`
-
-Discriminator: `type`
-
-- `"percentage"` → `UpdateOfferParamsPhasesItemVariant1`
-- `"amount_off"` → `UpdateOfferParamsPhasesItemVariant2`
-- `"fixed_price"` → `UpdateOfferParamsPhasesItemVariant3`
-
-### UpdateOfferParamsPhasesItemVariant1
-
 - `type` (`String`, required)
-- `durationCycles` (`Long | null`, required)
+- `durationCycles` (`Long | null`, required) — Cycles the phase lasts. `null` for a phase that never ends, which must be the last phase.
 - `durationInterval` (`String | null`, optional) — Unit the phase duration is counted in. Only a fixed-price phase may set it, because its amount is declared rather than derived from the plan. Defaults to the plan's own billing interval.
-- `percentage` (`Long`, required) — Discount in basis points. 5000 means 50%.
+- `percentage` (`Long`, optional) — Discount in basis points. 5000 means 50%. Required when `type` is `percentage`. Ignored when `type` is `amount_off` or `fixed_price`.
+- `amounts` (`List<UpdateOfferParamsPhasesItemAmountsItem>`, optional) — Each currency at most once, including a USD value. Each amount off is greater than 0. Required when `type` is `amount_off`. Ignored when `type` is `percentage` or `fixed_price`.
+- `prices` (`List<UpdateOfferParamsPhasesItemPricesItem>`, optional) — Each currency at most once, including a USD value. Each price meets its currency's minimum charge, unless every price is 0 (a gifted phase). Required when `type` is `fixed_price`. Ignored when `type` is `percentage` or `amount_off`.
 
-### UpdateOfferParamsPhasesItemVariant2
-
-- `type` (`String`, required)
-- `durationCycles` (`Long | null`, required)
-- `durationInterval` (`String | null`, optional) — Unit the phase duration is counted in. Only a fixed-price phase may set it, because its amount is declared rather than derived from the plan. Defaults to the plan's own billing interval.
-- `amounts` (`List<UpdateOfferParamsPhasesItemVariant2AmountsItem>`, required)
-
-### UpdateOfferParamsPhasesItemVariant2AmountsItem
+### UpdateOfferParamsPhasesItemAmountsItem
 
 - `currency` (`String`, required)
 - `amount` (`Long`, required) — Amount in the currency's minor unit (for example, cents for USD).
 
-### UpdateOfferParamsPhasesItemVariant3
-
-- `type` (`String`, required)
-- `durationCycles` (`Long | null`, required)
-- `durationInterval` (`String | null`, optional) — Unit the phase duration is counted in. Only a fixed-price phase may set it, because its amount is declared rather than derived from the plan. Defaults to the plan's own billing interval.
-- `prices` (`List<UpdateOfferParamsPhasesItemVariant3PricesItem>`, required)
-
-### UpdateOfferParamsPhasesItemVariant3PricesItem
+### UpdateOfferParamsPhasesItemPricesItem
 
 - `currency` (`String`, required)
 - `amount` (`Long`, required) — Amount in the currency's minor unit (for example, cents for USD).
@@ -3129,55 +3047,22 @@ Discriminator: `type`
 
 ### UpdatePlanDraftParamsCountriesItemAddonPricesItem
 
-Variants:
-
-- `UpdatePlanDraftParamsCountriesItemAddonPricesItemVariant1`
-- `UpdatePlanDraftParamsCountriesItemAddonPricesItemVariant2`
-
-### UpdatePlanDraftParamsCountriesItemAddonPricesItemVariant1
-
 - `addonId` (`String`, required)
-- `price` (`Long`, required) — The add-on's price set by hand, in the currency's minor unit.
-
-### UpdatePlanDraftParamsCountriesItemAddonPricesItemVariant2
-
-- `addonId` (`String`, required)
-- `followBase` (`Object`, required) — Follow the add-on's USD price at the exchange rate.
+- `price` (`Long`, optional) — The add-on's price set by hand, in the currency's minor unit. Required unless `followBase` is sent. Ignored when `followBase` is true and `price` is invalid.
+- `followBase` (`Object`, optional) — Follow the add-on's USD price at the exchange rate. Required unless `price` is sent. Ignored when `price` is sent, unless it is true and `price` is invalid.
 
 ### UpdatePlanDraftParamsCountriesItemCreditPackPricesItem
 
-Variants:
-
-- `UpdatePlanDraftParamsCountriesItemCreditPackPricesItemVariant1`
-- `UpdatePlanDraftParamsCountriesItemCreditPackPricesItemVariant2`
-
-### UpdatePlanDraftParamsCountriesItemCreditPackPricesItemVariant1
-
 - `creditPackId` (`String`, required)
-- `price` (`Long`, required) — The pack's price set by hand, in the currency's minor unit.
-
-### UpdatePlanDraftParamsCountriesItemCreditPackPricesItemVariant2
-
-- `creditPackId` (`String`, required)
-- `followBase` (`Object`, required) — Follow the pack's USD price at the exchange rate.
+- `price` (`Long`, optional) — The pack's price set by hand, in the currency's minor unit. Required unless `followBase` is sent. Ignored when `followBase` is true and `price` is invalid.
+- `followBase` (`Object`, optional) — Follow the pack's USD price at the exchange rate. Required unless `price` is sent. Ignored when `price` is sent, unless it is true and `price` is invalid.
 
 ### UpdatePlanDraftParamsCountriesItemPricesItem
 
-Variants:
-
-- `UpdatePlanDraftParamsCountriesItemPricesItemVariant1`
-- `UpdatePlanDraftParamsCountriesItemPricesItemVariant2`
-
-### UpdatePlanDraftParamsCountriesItemPricesItemVariant1
-
 - `billingInterval` (`String`, required)
-- `price` (`Long`, required) — The price set by hand, in the currency's minor unit.
-- `includedBalance` (`Long`, optional) — The balance included each period in this country, in the currency's minor unit. Required when the plan's price includes a balance.
-
-### UpdatePlanDraftParamsCountriesItemPricesItemVariant2
-
-- `billingInterval` (`String`, required)
-- `followBase` (`Object`, required) — Follow the USD base at the exchange rate.
+- `price` (`Long`, optional) — The price set by hand, in the currency's minor unit. Required unless `followBase` is sent. Ignored when `followBase` is true and `price` or `includedBalance` is invalid.
+- `includedBalance` (`Long`, optional) — The balance included each period in this country, in the currency's minor unit. Required when the plan's price includes a balance. Ignored when `followBase` is true and `price` or `includedBalance` is invalid. Ignored unless `price` is sent.
+- `followBase` (`Object`, optional) — Follow the USD base at the exchange rate. Required unless `price` is sent. Ignored when `price` is sent, unless it is true and `price` or `includedBalance` is invalid.
 
 ### UpdatePlanDraftParamsPricesItem
 
@@ -3226,45 +3111,13 @@ Variants:
 
 ### UpdatePlanParamsUnusedPlanBalance
 
-Variants:
-
-- `UpdatePlanParamsUnusedPlanBalanceVariant1`
-- `UpdatePlanParamsUnusedPlanBalanceVariant2`
-
-Discriminator: `type`
-
-- `"expire"` → `UpdatePlanParamsUnusedPlanBalanceVariant1`
-- `"roll_over"` → `UpdatePlanParamsUnusedPlanBalanceVariant2`
-
-### UpdatePlanParamsUnusedPlanBalanceVariant1
-
-- `type` (`String`, required)
-
-### UpdatePlanParamsUnusedPlanBalanceVariant2
-
-- `type` (`String`, required)
-- `maxPlanBalance` (`Long | null`, required) — The most plan balance a subscription holds after a reset, in USD cents, including the balance that reset grants; balance above it expires. At least the included balance of every price. Other currencies convert it with the plan's exchange rate unless the dashboard sets a custom amount for that currency. null means no limit other than the largest storable amount, 2,147,483,647 cents.
+- `type` (`String`, required) — `expire`: each reset replaces unused plan balance with the price's included balance. `roll_over`: unused plan balance rolls over: each reset adds the price's included balance to it.
+- `maxPlanBalance` (`Long | null`, optional) — The most plan balance a subscription holds after a reset, in USD cents, including the balance that reset grants; balance above it expires. At least the included balance of every price. Other currencies convert it with the plan's exchange rate unless the dashboard sets a custom amount for that currency. null means no limit other than the largest storable amount, 2,147,483,647 cents. Required when `type` is `roll_over`. Ignored when `type` is `expire`.
 
 ### UpdatePlanParamsUnusedPlanCredits
 
-Variants:
-
-- `UpdatePlanParamsUnusedPlanCreditsVariant1`
-- `UpdatePlanParamsUnusedPlanCreditsVariant2`
-
-Discriminator: `type`
-
-- `"expire"` → `UpdatePlanParamsUnusedPlanCreditsVariant1`
-- `"roll_over"` → `UpdatePlanParamsUnusedPlanCreditsVariant2`
-
-### UpdatePlanParamsUnusedPlanCreditsVariant1
-
-- `type` (`String`, required)
-
-### UpdatePlanParamsUnusedPlanCreditsVariant2
-
-- `type` (`String`, required)
-- `maxPlanCredits` (`Long | null`, required) — The most plan credits a subscription holds after a reset, including the credits that reset grants; credits above it expire. At least the included credits of every price. null means no limit other than the largest storable balance, 2,147,483,647 plan credits.
+- `type` (`String`, required) — `expire`: each reset replaces unused plan credits with the price's included credits. `roll_over`: unused plan credits roll over: each reset adds the price's included credits to them.
+- `maxPlanCredits` (`Long | null`, optional) — The most plan credits a subscription holds after a reset, including the credits that reset grants; credits above it expire. At least the included credits of every price. null means no limit other than the largest storable balance, 2,147,483,647 plan credits. Required when `type` is `roll_over`. Ignored when `type` is `expire`.
 
 ### UpdatePlanPriceParamsMarketPricesItem
 

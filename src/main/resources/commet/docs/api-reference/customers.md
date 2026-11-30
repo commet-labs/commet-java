@@ -97,16 +97,10 @@ Keep the overlay for a number of the subscription's existing billing cycles, set
 
 - `id` (`String`, required)
 - `grantId` (`String`, required)
-- `reason` (`String`, required)
 - `duration` (`String`, required)
-- `durationCycles` (`Long`, optional)
-- `expiresAt` (`String`, optional)
-
-### Valid parameter combinations
-
-- `reason` + `duration` + `durationCycles`
-- `reason` + `duration` + `expiresAt`
-- `reason` + `duration`
+- `reason` (`String`, required)
+- `durationCycles` (`Long`, optional) — Required when `duration` is `cycles`. Ignored when `duration` is `until_date` or `until_revoked`.
+- `expiresAt` (`String`, optional) — Required when `duration` is `until_date`. Ignored when `duration` is `cycles` or `until_revoked`.
 
 ### Request options
 
@@ -143,18 +137,12 @@ Temporarily expand an active subscription's feature access using a higher plan i
 ### Parameters
 
 - `id` (`String`, required)
-- `subscriptionId` (`String`, required)
-- `planId` (`String`, required)
-- `reason` (`String`, required)
 - `duration` (`String`, required)
-- `durationCycles` (`Long`, optional)
-- `expiresAt` (`String`, optional)
-
-### Valid parameter combinations
-
-- `subscriptionId` + `planId` + `reason` + `duration` + `durationCycles`
-- `subscriptionId` + `planId` + `reason` + `duration` + `expiresAt`
-- `subscriptionId` + `planId` + `reason` + `duration`
+- `subscriptionId` (`String`, required)
+- `planId` (`String`, required) — The plan's ID (`pln_…`) or its code.
+- `reason` (`String`, required)
+- `durationCycles` (`Long`, optional) — Required when `duration` is `cycles`. Ignored when `duration` is `until_date` or `until_revoked`.
+- `expiresAt` (`String`, optional) — Required when `duration` is `until_date`. Ignored when `duration` is `cycles` or `until_revoked`.
 
 ### Request options
 

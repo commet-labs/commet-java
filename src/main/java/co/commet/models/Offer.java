@@ -17,6 +17,9 @@ public record Offer(
         @JsonInclude(JsonInclude.Include.ALWAYS)
         @JsonProperty("ends_at") String endsAt,
         @JsonProperty("active") boolean active,
+        @JsonProperty("plan_ids") List<String> planIds,
+        @JsonInclude(JsonInclude.Include.ALWAYS)
+        @JsonProperty("billing_interval") String billingInterval,
         @JsonProperty("managed_by") ManagedBy managedBy,
         @JsonProperty("created_at") String createdAt,
         @JsonProperty("updated_at") String updatedAt,

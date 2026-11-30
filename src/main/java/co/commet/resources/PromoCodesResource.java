@@ -20,7 +20,7 @@ public class PromoCodesResource {
     }
 
     /**
-     * Retrieve a promo code by its public ID.
+     * Retrieve a promo code by its public ID or by the code customers enter, in any letter case.
      */
     public PromoCode get(String id) {
         return http.get("/promo-codes/" + id, new TypeReference<PromoCode>() {}).getData();

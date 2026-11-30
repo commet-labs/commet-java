@@ -12,5 +12,6 @@ public record SubscriptionPlanChangedData(
         @JsonProperty("billingInterval") String billingInterval,
         @JsonProperty("credit") double credit,
         @JsonProperty("charge") double charge,
-        @JsonProperty("totalCharged") double totalCharged
+        @JsonProperty("totalCharged") double totalCharged,
+        @JsonProperty("cancelReason") String cancelReason
 ) {}

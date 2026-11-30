@@ -72,8 +72,8 @@ public class CustomersResource {
      */
     public PlanGrant updatePlanGrant(String id, String grantId, UpdatePlanGrantParams params) {
         return http.patch("/customers/" + id + "/plan-grants/" + grantId, buildBody(
-                "reason", params.getReason(),
                 "duration", params.getDuration(),
+                "reason", params.getReason(),
                 "duration_cycles", params.getDurationCycles(),
                 "expires_at", params.getExpiresAt()
         ), params.getIdempotencyKey(), new TypeReference<PlanGrant>() {}).getData();
@@ -91,10 +91,10 @@ public class CustomersResource {
      */
     public PlanGrant createPlanGrant(String id, CreatePlanGrantParams params) {
         return http.post("/customers/" + id + "/plan-grants", buildBody(
+                "duration", params.getDuration(),
                 "subscription_id", params.getSubscriptionId(),
                 "plan_id", params.getPlanId(),
                 "reason", params.getReason(),
-                "duration", params.getDuration(),
                 "duration_cycles", params.getDurationCycles(),
                 "expires_at", params.getExpiresAt()
         ), params.getIdempotencyKey(), new TypeReference<PlanGrant>() {}).getData();
