@@ -7,7 +7,7 @@ Billing and usage tracking for SaaS applications.
 ### Gradle
 
 ```kotlin
-implementation("co.commet:commet-java:9.2.0")
+implementation("co.commet:commet-java:9.14.0")
 ```
 
 ### Maven
@@ -16,7 +16,7 @@ implementation("co.commet:commet-java:9.2.0")
 <dependency>
     <groupId>co.commet</groupId>
     <artifactId>commet-java</artifactId>
-    <version>9.2.0</version>
+    <version>9.14.0</version>
 </dependency>
 ```
 
@@ -69,7 +69,7 @@ commet.usage().track(
 SDK v9 exposes independent Offers, top-level Markets, and selectable `priceId` variants:
 
 ```java
-import co.commet.models.CreateOfferParamsPhasesItemVariant1;
+import co.commet.models.CreateOfferParamsPhasesItem;
 import co.commet.params.CreateMarketParams;
 import co.commet.params.CreateOfferParams;
 import java.util.List;
@@ -81,7 +81,8 @@ var market = commet.markets().create(
 var offer = commet.offers().create(
     CreateOfferParams.builder(
         "First three months at 25% off",
-        List.of(new CreateOfferParamsPhasesItemVariant1("percentage", 3L, null, 2500L))
+        // percentage is in basis points: 2500 = 25%
+        List.of(new CreateOfferParamsPhasesItem("percentage", 3L, null, 2500L, null, null))
     ).build()
 );
 ```
@@ -114,6 +115,7 @@ commet.quota().getAll(
 
 ```java
 import co.commet.resources.Webhooks;
+import java.util.Map;
 
 Webhooks webhooks = new Webhooks();
 
