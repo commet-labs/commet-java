@@ -81,6 +81,7 @@ import co.commet.models.PayoutFailedData;
 
 @JsonIgnoreProperties(ignoreUnknown = true)
 public record WebhookEvent(
+        @JsonProperty("id") String id,
         @JsonProperty("event") String eventAsString,
         @JsonProperty("timestamp") String timestamp,
         @JsonProperty("organizationId") String organizationId,
