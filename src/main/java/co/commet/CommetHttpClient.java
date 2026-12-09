@@ -14,6 +14,7 @@ import okhttp3.Response;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.InterruptedIOException;
 import java.net.SocketTimeoutException;
 import java.time.Duration;
 import java.util.ArrayList;
@@ -371,7 +372,7 @@ public class CommetHttpClient implements AutoCloseable {
                 sleep(delay);
                 return execute(method, endpoint, jsonBody, params, extraHeaders, options, attempt + 1, typeRef);
             }
-            throw new CommetException("Request timed out after " + maxRetries + " retries");
+            throw new CommetException("Request timed out after " + maxRetries + " retries", e);
         } catch (IOException e) {
             if (attempt <= maxRetries) {
                 long delay = retryDelay(attempt);
@@ -381,7 +382,7 @@ public class CommetHttpClient implements AutoCloseable {
                 sleep(delay);
                 return execute(method, endpoint, jsonBody, params, extraHeaders, options, attempt + 1, typeRef);
             }
-            throw new CommetException("Request failed: " + e.getMessage());
+            throw new CommetException("Request failed: " + e.getMessage(), e);
         }
 
         if (debug) {
@@ -563,6 +564,21 @@ public class CommetHttpClient implements AutoCloseable {
             if (code == statusCode) return true;
         }
         return false;
+    }
+
+    /**
+     * Whether Commet did not answer, after the retries: a 5xx, a timeout or a connection failure.
+     * A 4xx is an answer, and an interrupted thread is the caller stopping the call.
+     */
+    public static boolean isCommetUnavailable(CommetException error) {
+        Integer statusCode = error.getStatusCode();
+        if (statusCode != null) {
+            return statusCode >= 500;
+        }
+        Throwable cause = error.getCause();
+        boolean timedOut = cause instanceof SocketTimeoutException;
+        boolean connectionFailed = cause instanceof IOException && !(cause instanceof InterruptedIOException);
+        return timedOut || connectionFailed;
     }
 
     Object serializeRequestBody(Map<String, Object> body) {

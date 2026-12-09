@@ -17,7 +17,8 @@ public record UsageCheckVariant1(
         @JsonProperty("message") String message,
         @JsonProperty("consumption_model") String consumptionModel,
         @JsonProperty("current") double current,
-        @JsonProperty("remaining") double remaining,
+        @JsonInclude(JsonInclude.Include.ALWAYS)
+        @JsonProperty("remaining") Double remaining,
         @JsonProperty("unlimited") boolean unlimited,
         @JsonProperty("included") double included,
         @JsonProperty("overage_enabled") boolean overageEnabled,
