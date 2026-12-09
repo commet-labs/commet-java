@@ -2,6 +2,7 @@ package co.commet.models;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import java.util.List;
 
 @JsonIgnoreProperties(ignoreUnknown = true)
 public record UpdatePlanDraftParamsRules(
@@ -21,5 +22,7 @@ public record UpdatePlanDraftParamsRules(
         @JsonProperty("purchases_enabled") Boolean purchasesEnabled,
         @JsonProperty("credit_purchase_unit_price") Long creditPurchaseUnitPrice,
         @JsonProperty("credit_purchase_minimum") Long creditPurchaseMinimum,
-        @JsonProperty("top_up_minimum") Long topUpMinimum
+        @JsonProperty("top_up_minimum") Long topUpMinimum,
+        @JsonProperty("credit_purchase_tiers") List<UpdatePlanDraftParamsRulesCreditPurchaseTiersItem> creditPurchaseTiers,
+        @JsonProperty("top_up_tiers") List<UpdatePlanDraftParamsRulesTopUpTiersItem> topUpTiers
 ) {}

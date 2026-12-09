@@ -11,6 +11,7 @@ public enum PaymentMethod {
     SMARTPIX("smartpix"),
     APPLE_PAY("apple_pay"),
     LINK("link"),
+    NEQUI("nequi"),
     /** A value added to the API after this SDK version. Read it from the model's matching AsString accessor. */
     UNKNOWN_TO_SDK_VERSION(null);
 
