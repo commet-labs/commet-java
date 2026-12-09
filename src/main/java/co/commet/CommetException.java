@@ -19,6 +19,11 @@ public class CommetException extends RuntimeException {
         this(message, null, null, null, null, null, null);
     }
 
+    public CommetException(String message, Throwable cause) {
+        this(message);
+        initCause(cause);
+    }
+
     public CommetException(String message, String code, Integer statusCode, Object details) {
         this(message, null, code, statusCode, details, null, null);
     }
