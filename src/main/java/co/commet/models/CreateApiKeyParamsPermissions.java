@@ -15,7 +15,6 @@ public record CreateApiKeyParamsPermissions(
         @JsonProperty("plan_group") List<String> planGroup,
         @JsonProperty("feature") List<String> feature,
         @JsonProperty("addon") List<String> addon,
-        @JsonProperty("credit_pack") List<String> creditPack,
         @JsonProperty("offer") List<String> offer,
         @JsonProperty("promo_code") List<String> promoCode,
         @JsonProperty("market_group") List<String> marketGroup,
@@ -24,5 +23,6 @@ public record CreateApiKeyParamsPermissions(
         @JsonProperty("payout") List<String> payout,
         @JsonProperty("test_clock") List<String> testClock,
         @JsonProperty("organization") List<String> organization,
-        @JsonProperty("api_key") List<String> apiKey
+        @JsonProperty("api_key") List<String> apiKey,
+        @JsonProperty("credit_pack") List<String> creditPack
 ) {}

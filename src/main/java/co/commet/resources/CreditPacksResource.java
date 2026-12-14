@@ -2,9 +2,7 @@ package co.commet.resources;
 
 import co.commet.ApiResponse;
 import co.commet.CommetHttpClient;
-import co.commet.models.CreditPack;
 import co.commet.models.CreditPacksListResult;
-import co.commet.models.DeletedObject;
 import co.commet.params.CreateCreditPackParams;
 import co.commet.params.UpdateCreditPackParams;
 import com.fasterxml.jackson.core.type.TypeReference;
@@ -21,44 +19,38 @@ public class CreditPacksResource {
     }
 
     /**
-     * Update a credit pack's name, description, credits, price, active status, or the plans that sell it.
+     * Deprecated. Credit packs no longer exist and nothing changes. Customers buy credits by quantity at the plan's price per credit.
+     * @deprecated
      */
-    public CreditPack update(String id, UpdateCreditPackParams params) {
-        return http.patch("/credit-packs/" + id, buildBody(
-                "name", params.getName(),
-                "description", params.getDescription(),
-                "credits", params.getCredits(),
-                "price", params.getPrice(),
-                "is_active", params.getIsActive(),
-                "plan_ids", params.getPlanIds()
-        ), params.getIdempotencyKey(), new TypeReference<CreditPack>() {}).getData();
+    @Deprecated
+    public Void update(String id, UpdateCreditPackParams params) {
+        return http.patch("/credit-packs/" + id, Map.of(), params.getIdempotencyKey(), new TypeReference<Void>() {}).getData();
     }
 
     /**
-     * Soft-delete a credit pack.
+     * Deprecated. Credit packs no longer exist and nothing changes. Customers buy credits by quantity at the plan's price per credit.
+     * @deprecated
      */
-    public DeletedObject delete(String id) {
-        return http.delete("/credit-packs/" + id, null, new TypeReference<DeletedObject>() {}).getData();
+    @Deprecated
+    public Void delete(String id) {
+        return http.delete("/credit-packs/" + id, null, new TypeReference<Void>() {}).getData();
     }
 
     /**
-     * List all active credit packs.
+     * Deprecated. Always an empty list: customers buy credits by quantity at the plan's price per credit.
+     * @deprecated
      */
+    @Deprecated
     public CreditPacksListResult list() {
         return http.get("/credit-packs", new TypeReference<CreditPacksListResult>() {}).getData();
     }
 
     /**
-     * Create a new credit pack.
+     * Deprecated. Credit packs no longer exist and nothing changes. Customers buy credits by quantity at the plan's price per credit.
+     * @deprecated
      */
-    public CreditPack create(CreateCreditPackParams params) {
-        return http.post("/credit-packs", buildBody(
-                "name", params.getName(),
-                "description", params.getDescription(),
-                "credits", params.getCredits(),
-                "price", params.getPrice(),
-                "is_active", params.getIsActive(),
-                "plan_ids", params.getPlanIds()
-        ), params.getIdempotencyKey(), new TypeReference<CreditPack>() {}).getData();
+    @Deprecated
+    public Void create(CreateCreditPackParams params) {
+        return http.post("/credit-packs", null, params.getIdempotencyKey(), new TypeReference<Void>() {}).getData();
     }
 }

@@ -2,7 +2,6 @@ package co.commet.resources;
 
 import co.commet.CommetHttpClient;
 import co.commet.models.Addon;
-import co.commet.models.CreditPack;
 import co.commet.models.CreditPacksListResult;
 import co.commet.models.Feature;
 import co.commet.models.FeatureType;
