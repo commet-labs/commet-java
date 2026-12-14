@@ -261,7 +261,6 @@ Generated from Commet API version `2026-08-27`.
 - `plan_group` (`List<String>`, optional) — Empty for no access, `read` to read, or `read` and `write`, in either order, to read and write. `write` requires `read`.
 - `feature` (`List<String>`, optional) — Empty for no access, `read` to read, or `read` and `write`, in either order, to read and write. `write` requires `read`.
 - `addon` (`List<String>`, optional) — Empty for no access, `read` to read, or `read` and `write`, in either order, to read and write. `write` requires `read`.
-- `credit_pack` (`List<String>`, optional) — Empty for no access, `read` to read, or `read` and `write`, in either order, to read and write. `write` requires `read`.
 - `offer` (`List<String>`, optional) — Empty for no access, `read` to read, or `read` and `write`, in either order, to read and write. `write` requires `read`.
 - `promo_code` (`List<String>`, optional) — Empty for no access, `read` to read, or `read` and `write`, in either order, to read and write. `write` requires `read`.
 - `market_group` (`List<String>`, optional) — Empty for no access, `read` to read, or `read` and `write`, in either order, to read and write. `write` requires `read`.
@@ -271,6 +270,7 @@ Generated from Commet API version `2026-08-27`.
 - `test_clock` (`List<String>`, optional) — Empty for no access, `read` to read, or `read` and `write`, in either order, to read and write. `write` requires `read`.
 - `organization` (`List<String>`, optional) — Empty for no access, `read` to read, or `read` and `write`, in either order, to read and write. `write` requires `read`.
 - `api_key` (`List<String>`, optional) — Empty for no access, `read` to read, or `read` and `write`, in either order, to read and write. `write` requires `read`.
+- `credit_pack` (`List<String>`, optional) — Empty for no access, `read` to read, or `read` and `write`, in either order, to read and write. `write` requires `read`.
 
 ### CreateCustomerParamsAddress
 
@@ -504,20 +504,6 @@ Discriminator: `status`
 - `credits` (`Long`, required)
 - `status` (`String`, required) — `succeeded` when the payment was confirmed and the credits were added. `processing` when the payment method confirms later: the credits are added once the payment is confirmed, and nothing is added if it is declined. `requires_checkout` when `successUrl` was sent and the subscription has no saved payment method or the saved one was declined: the credits are added once the customer pays at `checkoutUrl`.
 - `checkoutUrl` (`String`, optional) — Hosted checkout where the customer pays the purchase and saves the payment method. Present only when `status` is `requires_checkout`.
-- `object` (`String`, required)
-- `livemode` (`Boolean`, required)
-
-### CreditPack
-
-- `id` (`String`, required)
-- `name` (`String`, required)
-- `description` (`String | null`, required)
-- `credits` (`Long`, required)
-- `price` (`Long`, required)
-- `planIds` (`List<String>`, required) — Plans that sell the credit pack.
-- `isActive` (`Boolean`, required)
-- `createdAt` (`String`, required)
-- `updatedAt` (`String`, required)
 - `object` (`String`, required)
 - `livemode` (`Boolean`, required)
 
@@ -1508,7 +1494,7 @@ Discriminator: `type`
 - `currency` (`String`, required) — The currency buyers from the country pay, USD included.
 - `prices` (`List<PlanCountriesItemPricesItem>`, required)
 - `addons` (`List<PlanCountriesItemAddonsItem>`, required) — Every add-on the version sells, priced for the country.
-- `creditPacks` (`List<PlanCountriesItemCreditPacksItem>`, required) — Every credit pack the version sells, priced for the country.
+- `creditPacks` (`List<PlanCountriesItemCreditPacksItem>`, required) — Deprecated: always empty. Credit packs no longer exist; customers buy credits by quantity at the plan's price per credit.
 
 ### PlanCountriesItemAddonsItem
 
@@ -1519,8 +1505,8 @@ Discriminator: `type`
 ### PlanCountriesItemCreditPacksItem
 
 - `creditPackId` (`String`, required)
-- `price` (`Long`, required) — What buyers from the country pay for the pack, in the currency's minor unit.
-- `manual` (`Boolean`, required) — True when set by hand; false when it follows the pack's USD price at the exchange rate.
+- `price` (`Long`, required)
+- `manual` (`Boolean`, required)
 
 ### PlanCountriesItemPricesItem
 
@@ -3052,7 +3038,7 @@ Discriminator: `type`
 - `maxPlanBalance` (`Long | null`, optional) — Most unused plan balance that rolls over in this country. Null follows the USD cap at the exchange rate; left out keeps it.
 - `planBalanceLimit` (`Long | null`, optional) — Most plan balance spent per limit interval in this country. Null follows the USD limit at the exchange rate; left out keeps it.
 - `addonPrices` (`List<UpdatePlanDraftParamsCountriesItemAddonPricesItem>`, optional) — What the country pays for each add-on the draft sells. Left out keeps the country's add-on prices; sent, it replaces them, and add-ons not listed follow the USD price.
-- `creditPackPrices` (`List<UpdatePlanDraftParamsCountriesItemCreditPackPricesItem>`, optional) — What the country pays for each credit pack the draft sells. Left out keeps the country's pack prices; sent, it replaces them, and packs not listed follow the USD price.
+- `creditPackPrices` (`List<UpdatePlanDraftParamsCountriesItemCreditPackPricesItem>`, optional) — Deprecated: credit packs no longer exist. Only an empty list is accepted; a pack price is rejected as an unknown credit pack.
 
 ### UpdatePlanDraftParamsCountriesItemAddonPricesItem
 
@@ -3063,8 +3049,8 @@ Discriminator: `type`
 ### UpdatePlanDraftParamsCountriesItemCreditPackPricesItem
 
 - `creditPackId` (`String`, required)
-- `price` (`Long`, optional) — The pack's price set by hand, in the currency's minor unit. Required unless `followBase` is sent. Ignored when `followBase` is true and `price` is invalid.
-- `followBase` (`Object`, optional) — Follow the pack's USD price at the exchange rate. Required unless `price` is sent. Ignored when `price` is sent, unless it is true and `price` is invalid.
+- `price` (`Long`, optional) — Required unless `followBase` is sent. Ignored when `followBase` is true and `price` is invalid.
+- `followBase` (`Object`, optional) — Required unless `price` is sent. Ignored when `price` is sent, unless it is true and `price` is invalid.
 
 ### UpdatePlanDraftParamsCountriesItemPricesItem
 
