@@ -32,6 +32,8 @@ public record Plan(
         @JsonProperty("unlimited_plan_balance") Boolean unlimitedPlanBalance,
         @JsonInclude(JsonInclude.Include.ALWAYS)
         @JsonProperty("plan_balance_limit") PlanPlanBalanceLimit planBalanceLimit,
+        @JsonInclude(JsonInclude.Include.ALWAYS)
+        @JsonProperty("purchase_expiry") PlanPurchaseExpiry purchaseExpiry,
         @JsonProperty("sort_order") long sortOrder,
         @JsonInclude(JsonInclude.Include.ALWAYS)
         @JsonProperty("plan_group_id") String planGroupId,

@@ -364,6 +364,7 @@ public class PlansResource {
                 "unused_plan_balance", params.getUnusedPlanBalance(),
                 "unlimited_plan_balance", params.getUnlimitedPlanBalance(),
                 "plan_balance_limit", params.getPlanBalanceLimit(),
+                "purchase_expiry", params.getPurchaseExpiry(),
                 "block_on_exhaustion", params.getBlockOnExhaustion(),
                 "is_default", params.getIsDefault()
         ), params.getIdempotencyKey(), new TypeReference<Plan>() {}).getData();
@@ -450,6 +451,7 @@ public class PlansResource {
                 "unused_plan_balance", params.getUnusedPlanBalance(),
                 "unlimited_plan_balance", params.getUnlimitedPlanBalance(),
                 "plan_balance_limit", params.getPlanBalanceLimit(),
+                "purchase_expiry", params.getPurchaseExpiry(),
                 "plan_group_id", params.getPlanGroupId(),
                 "is_default", params.getIsDefault(),
                 "metadata", params.getMetadata()

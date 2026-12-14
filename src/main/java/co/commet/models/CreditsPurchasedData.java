@@ -10,5 +10,6 @@ public record CreditsPurchasedData(
         @JsonProperty("invoiceId") String invoiceId,
         @JsonProperty("invoiceNumber") String invoiceNumber,
         @JsonProperty("creditPackName") String creditPackName,
-        @JsonProperty("credits") double credits
+        @JsonProperty("credits") double credits,
+        @JsonProperty("expiresAt") String expiresAt
 ) {}

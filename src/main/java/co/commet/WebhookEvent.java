@@ -62,11 +62,13 @@ import co.commet.models.CreditsPurchasedData;
 import co.commet.models.CreditsLowData;
 import co.commet.models.CreditsDepletedData;
 import co.commet.models.CreditsExpiredData;
+import co.commet.models.CreditsPurchaseExpiredData;
 import co.commet.models.BalanceGrantedData;
 import co.commet.models.BalanceToppedUpData;
 import co.commet.models.BalanceLowData;
 import co.commet.models.BalanceDepletedData;
 import co.commet.models.BalanceExpiredData;
+import co.commet.models.BalancePurchaseExpiredData;
 import co.commet.models.QuotaThresholdReachedData;
 import co.commet.models.QuotaExceededData;
 import co.commet.models.SeatsUpdatedData;
@@ -325,6 +327,10 @@ public record WebhookEvent(
         return convert(CreditsExpiredData.class);
     }
 
+    public CreditsPurchaseExpiredData asCreditsPurchaseExpired() {
+        return convert(CreditsPurchaseExpiredData.class);
+    }
+
     public BalanceGrantedData asBalanceGranted() {
         return convert(BalanceGrantedData.class);
     }
@@ -343,6 +349,10 @@ public record WebhookEvent(
 
     public BalanceExpiredData asBalanceExpired() {
         return convert(BalanceExpiredData.class);
+    }
+
+    public BalancePurchaseExpiredData asBalancePurchaseExpired() {
+        return convert(BalancePurchaseExpiredData.class);
     }
 
     public QuotaThresholdReachedData asQuotaThresholdReached() {
