@@ -1,5 +1,15 @@
 # Changelog
 
+## 9.16.0
+
+- Credit packs are retired. Customers buy credits by quantity at the plan's price per credit: `subscriptions().purchaseCredits` with `quantity`. A purchase with `creditPackId` is rejected with `credit_pack_not_found` and charges nothing.
+- `creditPacks().list`, `creditPacks().create`, `creditPacks().update` and `creditPacks().delete` are deprecated. `list` always returns an empty list. `create`, `update` and `delete` return `Void`, and the API answers them with `410 endpoint_deprecated`.
+- Removed: the `CreditPack` model, and every builder method of `CreateCreditPackParams` and `UpdateCreditPackParams` except `idempotencyKey`. Code that sets pack fields no longer compiles; those calls already fail at the API.
+- The `credit_pack_unavailable` error no longer exists.
+- Plans return an empty `creditPacks` list for every country, `plans().updateDraft` only accepts an empty `creditPackPrices`, and the `credits.purchased` webhook's `creditPackName` reads `Credit purchase`.
+- The `CreateApiKeyParamsPermissions` record takes `creditPack` last, after `apiKey`; it used to come after `addon`. Every component is a `List<String>`, so code that calls the old constructor still compiles but gives each permission from `offer` on to the wrong resource: move the `creditPack` argument to the end.
+- The bundled docs match the current documentation.
+
 ## 9.15.0
 
 - `usage().check` and `featureAccess().get` answer for Commet when it does not answer: after the client's retries, a 5xx, a timeout or a network error returns `UsageCheckFallback` or `FeatureAccessFallback` (they implement `UsageCheck` and `FeatureAccess`), with `allowed` and `fallback` set to true plus the feature code (and the quantity) you sent, instead of throwing. A 4xx and an interrupted thread still throw.
