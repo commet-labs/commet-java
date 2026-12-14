@@ -10,5 +10,6 @@ public record BalanceToppedUpData(
         @JsonProperty("invoiceId") String invoiceId,
         @JsonProperty("invoiceNumber") String invoiceNumber,
         @JsonProperty("amount") double amount,
-        @JsonProperty("currency") String currency
+        @JsonProperty("currency") String currency,
+        @JsonProperty("expiresAt") String expiresAt
 ) {}

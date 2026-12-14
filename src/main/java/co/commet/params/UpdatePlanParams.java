@@ -2,6 +2,7 @@ package co.commet.params;
 
 import co.commet.models.UpdatePlanParamsPlanBalanceLimit;
 import co.commet.models.UpdatePlanParamsPlanCreditLimit;
+import co.commet.models.UpdatePlanParamsPurchaseExpiry;
 import co.commet.models.UpdatePlanParamsUnusedPlanBalance;
 import co.commet.models.UpdatePlanParamsUnusedPlanCredits;
 import java.util.Map;
@@ -18,6 +19,7 @@ public final class UpdatePlanParams {
     private final UpdatePlanParamsUnusedPlanBalance unusedPlanBalance;
     private final Boolean unlimitedPlanBalance;
     private final UpdatePlanParamsPlanBalanceLimit planBalanceLimit;
+    private final UpdatePlanParamsPurchaseExpiry purchaseExpiry;
     private final Boolean blockOnExhaustion;
     private final Boolean isDefault;
     private final String idempotencyKey;
@@ -33,6 +35,7 @@ public final class UpdatePlanParams {
         this.unusedPlanBalance = builder.unusedPlanBalance;
         this.unlimitedPlanBalance = builder.unlimitedPlanBalance;
         this.planBalanceLimit = builder.planBalanceLimit;
+        this.purchaseExpiry = builder.purchaseExpiry;
         this.blockOnExhaustion = builder.blockOnExhaustion;
         this.isDefault = builder.isDefault;
         this.idempotencyKey = builder.idempotencyKey;
@@ -52,6 +55,7 @@ public final class UpdatePlanParams {
     public UpdatePlanParamsUnusedPlanBalance getUnusedPlanBalance() { return unusedPlanBalance; }
     public Boolean getUnlimitedPlanBalance() { return unlimitedPlanBalance; }
     public UpdatePlanParamsPlanBalanceLimit getPlanBalanceLimit() { return planBalanceLimit; }
+    public UpdatePlanParamsPurchaseExpiry getPurchaseExpiry() { return purchaseExpiry; }
     public Boolean getBlockOnExhaustion() { return blockOnExhaustion; }
     public Boolean getIsDefault() { return isDefault; }
     public String getIdempotencyKey() { return idempotencyKey; }
@@ -68,6 +72,7 @@ public final class UpdatePlanParams {
         private UpdatePlanParamsUnusedPlanBalance unusedPlanBalance;
         private Boolean unlimitedPlanBalance;
         private UpdatePlanParamsPlanBalanceLimit planBalanceLimit;
+        private UpdatePlanParamsPurchaseExpiry purchaseExpiry;
         private Boolean blockOnExhaustion;
         private Boolean isDefault;
         private String idempotencyKey;
@@ -122,6 +127,11 @@ public final class UpdatePlanParams {
 
         public Builder planBalanceLimit(UpdatePlanParamsPlanBalanceLimit planBalanceLimit) {
             this.planBalanceLimit = planBalanceLimit;
+            return this;
+        }
+
+        public Builder purchaseExpiry(UpdatePlanParamsPurchaseExpiry purchaseExpiry) {
+            this.purchaseExpiry = purchaseExpiry;
             return this;
         }
 

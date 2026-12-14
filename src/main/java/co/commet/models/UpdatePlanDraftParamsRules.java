@@ -20,6 +20,7 @@ public record UpdatePlanDraftParamsRules(
         @JsonProperty("plan_balance_limit_interval") String planBalanceLimitInterval,
         @JsonProperty("block_on_exhaustion") Boolean blockOnExhaustion,
         @JsonProperty("purchases_enabled") Boolean purchasesEnabled,
+        @JsonProperty("purchase_expiry") UpdatePlanDraftParamsRulesPurchaseExpiry purchaseExpiry,
         @JsonProperty("credit_purchase_unit_price") Long creditPurchaseUnitPrice,
         @JsonProperty("credit_purchase_minimum") Long creditPurchaseMinimum,
         @JsonProperty("top_up_minimum") Long topUpMinimum,

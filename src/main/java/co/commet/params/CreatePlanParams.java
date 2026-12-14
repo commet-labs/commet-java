@@ -2,6 +2,7 @@ package co.commet.params;
 
 import co.commet.models.CreatePlanParamsPlanBalanceLimit;
 import co.commet.models.CreatePlanParamsPlanCreditLimit;
+import co.commet.models.CreatePlanParamsPurchaseExpiry;
 import co.commet.models.CreatePlanParamsUnusedPlanBalance;
 import co.commet.models.CreatePlanParamsUnusedPlanCredits;
 import java.util.Map;
@@ -21,6 +22,7 @@ public final class CreatePlanParams {
     private final CreatePlanParamsUnusedPlanBalance unusedPlanBalance;
     private final Boolean unlimitedPlanBalance;
     private final CreatePlanParamsPlanBalanceLimit planBalanceLimit;
+    private final CreatePlanParamsPurchaseExpiry purchaseExpiry;
     private final String planGroupId;
     private final Boolean isDefault;
     private final Map<String, Object> metadata;
@@ -40,6 +42,7 @@ public final class CreatePlanParams {
         this.unusedPlanBalance = builder.unusedPlanBalance;
         this.unlimitedPlanBalance = builder.unlimitedPlanBalance;
         this.planBalanceLimit = builder.planBalanceLimit;
+        this.purchaseExpiry = builder.purchaseExpiry;
         this.planGroupId = builder.planGroupId;
         this.isDefault = builder.isDefault;
         this.metadata = builder.metadata;
@@ -63,6 +66,7 @@ public final class CreatePlanParams {
     public CreatePlanParamsUnusedPlanBalance getUnusedPlanBalance() { return unusedPlanBalance; }
     public Boolean getUnlimitedPlanBalance() { return unlimitedPlanBalance; }
     public CreatePlanParamsPlanBalanceLimit getPlanBalanceLimit() { return planBalanceLimit; }
+    public CreatePlanParamsPurchaseExpiry getPurchaseExpiry() { return purchaseExpiry; }
     public String getPlanGroupId() { return planGroupId; }
     public Boolean getIsDefault() { return isDefault; }
     public Map<String, Object> getMetadata() { return metadata; }
@@ -83,6 +87,7 @@ public final class CreatePlanParams {
         private CreatePlanParamsUnusedPlanBalance unusedPlanBalance;
         private Boolean unlimitedPlanBalance;
         private CreatePlanParamsPlanBalanceLimit planBalanceLimit;
+        private CreatePlanParamsPurchaseExpiry purchaseExpiry;
         private String planGroupId;
         private Boolean isDefault;
         private Map<String, Object> metadata;
@@ -145,6 +150,11 @@ public final class CreatePlanParams {
 
         public Builder planBalanceLimit(CreatePlanParamsPlanBalanceLimit planBalanceLimit) {
             this.planBalanceLimit = planBalanceLimit;
+            return this;
+        }
+
+        public Builder purchaseExpiry(CreatePlanParamsPurchaseExpiry purchaseExpiry) {
+            this.purchaseExpiry = purchaseExpiry;
             return this;
         }
 

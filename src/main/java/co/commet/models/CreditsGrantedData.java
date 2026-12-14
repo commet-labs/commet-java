@@ -8,5 +8,6 @@ public record CreditsGrantedData(
         @JsonProperty("subscriptionId") String subscriptionId,
         @JsonProperty("customerId") String customerId,
         @JsonProperty("credits") double credits,
-        @JsonProperty("reason") String reason
+        @JsonProperty("reason") String reason,
+        @JsonProperty("expiresAt") String expiresAt
 ) {}

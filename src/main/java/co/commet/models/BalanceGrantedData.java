@@ -9,5 +9,6 @@ public record BalanceGrantedData(
         @JsonProperty("customerId") String customerId,
         @JsonProperty("amount") double amount,
         @JsonProperty("currency") String currency,
-        @JsonProperty("reason") String reason
+        @JsonProperty("reason") String reason,
+        @JsonProperty("expiresAt") String expiresAt
 ) {}
