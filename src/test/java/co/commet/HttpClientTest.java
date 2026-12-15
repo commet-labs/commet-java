@@ -31,8 +31,8 @@ class HttpClientTest {
             var mapper = http.getObjectMapper();
             var permissions = new CreateApiKeyParamsPermissions(
                     null, null, null, null, null, null, List.of("read"), null, null, null,
-                    List.of("read", "write"), List.of("read"), null, null, null,
-                    List.of("write"), null, List.of("read"), List.of("write"));
+                    List.of("read", "write"), null, null, null, List.of("write"),
+                    null, List.of("read"), List.of("write"), List.of("read"));
             Map<String, Object> body = CommetHttpClient.buildBody(
                     "expires_in_days", 30, "permissions", mapper.valueToTree(permissions),
                     "address", new CreateCustomerParamsAddress("Main", null, "City", null, "123", "US", null),

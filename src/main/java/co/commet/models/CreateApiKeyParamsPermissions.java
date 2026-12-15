@@ -17,12 +17,12 @@ public record CreateApiKeyParamsPermissions(
         @JsonProperty("addon") List<String> addon,
         @JsonProperty("offer") List<String> offer,
         @JsonProperty("promo_code") List<String> promoCode,
-        @JsonProperty("market_group") List<String> marketGroup,
         @JsonProperty("payment") List<String> payment,
         @JsonProperty("transaction") List<String> transaction,
         @JsonProperty("payout") List<String> payout,
         @JsonProperty("test_clock") List<String> testClock,
         @JsonProperty("organization") List<String> organization,
         @JsonProperty("api_key") List<String> apiKey,
-        @JsonProperty("credit_pack") List<String> creditPack
+        @JsonProperty("credit_pack") List<String> creditPack,
+        @JsonProperty("market_group") List<String> marketGroup
 ) {}

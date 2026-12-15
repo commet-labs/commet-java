@@ -263,7 +263,6 @@ Generated from Commet API version `2026-08-27`.
 - `addon` (`List<String>`, optional) — Empty for no access, `read` to read, or `read` and `write`, in either order, to read and write. `write` requires `read`.
 - `offer` (`List<String>`, optional) — Empty for no access, `read` to read, or `read` and `write`, in either order, to read and write. `write` requires `read`.
 - `promo_code` (`List<String>`, optional) — Empty for no access, `read` to read, or `read` and `write`, in either order, to read and write. `write` requires `read`.
-- `market_group` (`List<String>`, optional) — Empty for no access, `read` to read, or `read` and `write`, in either order, to read and write. `write` requires `read`.
 - `payment` (`List<String>`, optional) — Empty for no access, `read` to read, or `read` and `write`, in either order, to read and write. `write` requires `read`.
 - `transaction` (`List<String>`, optional) — Empty for no access, `read` to read, or `read` and `write`, in either order, to read and write. `write` requires `read`.
 - `payout` (`List<String>`, optional) — Empty for no access, `read` to read, or `read` and `write`, in either order, to read and write. `write` requires `read`.
@@ -271,6 +270,7 @@ Generated from Commet API version `2026-08-27`.
 - `organization` (`List<String>`, optional) — Empty for no access, `read` to read, or `read` and `write`, in either order, to read and write. `write` requires `read`.
 - `api_key` (`List<String>`, optional) — Empty for no access, `read` to read, or `read` and `write`, in either order, to read and write. `write` requires `read`.
 - `credit_pack` (`List<String>`, optional) — Empty for no access, `read` to read, or `read` and `write`, in either order, to read and write. `write` requires `read`.
+- `market_group` (`List<String>`, optional) — Empty for no access, `read` to read, or `read` and `write`, in either order, to read and write. `write` requires `read`.
 
 ### CreateCustomerParamsAddress
 
@@ -1801,9 +1801,9 @@ Discriminator: `type`
 - `includedBalance` (`Long | null`, required)
 - `includedCredits` (`Long | null`, required)
 - `offerId` (`String | null`, required) — Automatic introductory offer for this price.
-- `inheritsFromPriceId` (`String | null`, required) — Public base price ID for a market price variant, or null for a base price.
+- `inheritsFromPriceId` (`String | null`, required) — Deprecated. Always null.
 - `metadata` (`Map<String, Object>`, required) — Application metadata. Variant display names may use metadata.name.
-- `marketPrices` (`List<PlanPriceMarketPricesItem>`, required) — Country-market overrides. Variants inherit their base price for every market not listed.
+- `marketPrices` (`List<PlanPriceMarketPricesItem>`, required) — Deprecated. Always empty.
 - `createdAt` (`String`, required)
 - `updatedAt` (`String`, required)
 - `object` (`String`, required)
@@ -1826,9 +1826,9 @@ Discriminator: `type`
 - `includedBalance` (`Long | null`, required)
 - `includedCredits` (`Long | null`, required)
 - `offerId` (`String | null`, required) — Automatic introductory offer for this price. Pass a Promotional Offer ID when creating a subscription to override it.
-- `inheritsFromPriceId` (`String | null`, required) — Public base price ID for a market price variant, or null for a base price.
+- `inheritsFromPriceId` (`String | null`, required) — Deprecated. Always null.
 - `metadata` (`Map<String, Object>`, required) — Application metadata. Variant display names may use metadata.name.
-- `marketPrices` (`List<PlanPricesItemMarketPricesItem>`, required) — Country-market overrides. An empty array means currency pricing and then the global USD price remain the fallback.
+- `marketPrices` (`List<PlanPricesItemMarketPricesItem>`, required) — Deprecated. Always empty.
 - `regionalPrices` (`List<PlanPricesItemRegionalPricesItem>`, required)
 
 ### PlanPricesItemMarketPricesItem
