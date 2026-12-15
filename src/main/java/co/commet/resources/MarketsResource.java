@@ -2,7 +2,6 @@ package co.commet.resources;
 
 import co.commet.ApiResponse;
 import co.commet.CommetHttpClient;
-import co.commet.models.DeletedObject;
 import co.commet.models.Market;
 import co.commet.models.MarketsListResult;
 import co.commet.params.CreateMarketParams;
@@ -21,45 +20,47 @@ public class MarketsResource {
     }
 
     /**
-     * Get one reusable market.
+     * Deprecated. Markets are no longer available. Always returns 404.
+     * @deprecated
      */
+    @Deprecated
     public Market get(String id) {
         return http.get("/markets/" + id, new TypeReference<Market>() {}).getData();
     }
 
     /**
-     * Replace the name, countries, and metadata of a market.
+     * Deprecated. Markets are no longer available. Always returns 410 without changing anything.
+     * @deprecated
      */
-    public Market update(String id, UpdateMarketParams params) {
-        return http.patch("/markets/" + id, buildBody(
-                "name", params.getName(),
-                "country_codes", params.getCountryCodes(),
-                "metadata", params.getMetadata()
-        ), params.getIdempotencyKey(), new TypeReference<Market>() {}).getData();
+    @Deprecated
+    public Void update(String id, UpdateMarketParams params) {
+        return http.patch("/markets/" + id, Map.of(), params.getIdempotencyKey(), new TypeReference<Void>() {}).getData();
     }
 
     /**
-     * Delete an unused market. Markets referenced by prices or subscriptions cannot be deleted.
+     * Deprecated. Markets are no longer available. Always returns 410 without changing anything.
+     * @deprecated
      */
-    public DeletedObject delete(String id) {
-        return http.delete("/markets/" + id, null, new TypeReference<DeletedObject>() {}).getData();
+    @Deprecated
+    public Void delete(String id) {
+        return http.delete("/markets/" + id, null, new TypeReference<Void>() {}).getData();
     }
 
     /**
-     * List reusable country groups that resolve market-specific prices independently from currency.
+     * Deprecated. Markets are no longer available. Always returns an empty list.
+     * @deprecated
      */
+    @Deprecated
     public MarketsListResult list() {
         return http.get("/markets", new TypeReference<MarketsListResult>() {}).getData();
     }
 
     /**
-     * Create a reusable market without attaching it to a plan or price. Countries can belong to only one active market.
+     * Deprecated. Markets are no longer available. Always returns 410 without changing anything.
+     * @deprecated
      */
-    public Market create(CreateMarketParams params) {
-        return http.post("/markets", buildBody(
-                "name", params.getName(),
-                "country_codes", params.getCountryCodes(),
-                "metadata", params.getMetadata()
-        ), params.getIdempotencyKey(), new TypeReference<Market>() {}).getData();
+    @Deprecated
+    public Void create(CreateMarketParams params) {
+        return http.post("/markets", null, params.getIdempotencyKey(), new TypeReference<Void>() {}).getData();
     }
 }
