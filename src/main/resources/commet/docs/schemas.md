@@ -405,12 +405,12 @@ Discriminator: `status`
 
 ### CreateOfferParamsPhasesItemAmountsItem
 
-- `currency` (`String`, required)
+- `currency` (`String`, required) — One of usd, ars, brl, clp, cop, pen, uyu, pyg, bob, mxn, cad, eur, gbp, jpy, cny, krw, hkd, sgd, twd, inr, thb, in any case.
 - `amount` (`Long`, required) — Amount in the currency's minor unit (for example, cents for USD).
 
 ### CreateOfferParamsPhasesItemPricesItem
 
-- `currency` (`String`, required)
+- `currency` (`String`, required) — One of usd, ars, brl, clp, cop, pen, uyu, pyg, bob, mxn, cad, eur, gbp, jpy, cny, krw, hkd, sgd, twd, inr, thb, in any case.
 - `amount` (`Long`, required) — Amount in the currency's minor unit (for example, cents for USD).
 
 ### CreatePlanExperimentParamsCurrenciesItem
@@ -1383,7 +1383,7 @@ Discriminator: `type`
 - `taxAmount` (`Long`, required)
 - `netAmount` (`Long`, required)
 - `totalCharged` (`Long`, required)
-- `remainingCreditBalance` (`Long`, required)
+- `remainingCreditBalance` (`Long`, required) — Amount, in cents of the subscription's currency, that this change added to the customer's balance: credit for unused prepaid periods plus the credit left from the previous plan after paying the new one. 0 when nothing was added.
 
 ### PlanChangeVariant3CurrentPlan
 
@@ -3043,12 +3043,12 @@ Discriminator: `type`
 
 ### UpdateOfferParamsPhasesItemAmountsItem
 
-- `currency` (`String`, required)
+- `currency` (`String`, required) — One of usd, ars, brl, clp, cop, pen, uyu, pyg, bob, mxn, cad, eur, gbp, jpy, cny, krw, hkd, sgd, twd, inr, thb, in any case.
 - `amount` (`Long`, required) — Amount in the currency's minor unit (for example, cents for USD).
 
 ### UpdateOfferParamsPhasesItemPricesItem
 
-- `currency` (`String`, required)
+- `currency` (`String`, required) — One of usd, ars, brl, clp, cop, pen, uyu, pyg, bob, mxn, cad, eur, gbp, jpy, cny, krw, hkd, sgd, twd, inr, thb, in any case.
 - `amount` (`Long`, required) — Amount in the currency's minor unit (for example, cents for USD).
 
 ### UpdatePlanDraftParamsCountriesItem
@@ -3170,7 +3170,7 @@ Discriminator: `type`
 
 - `currency` (`String`, required)
 - `price` (`Long`, required)
-- `includedBalance` (`Long`, optional)
+- `includedBalance` (`Long`, optional) — The balance included each period in this currency, in the currency's minor unit. Required when the plan's price includes a balance.
 
 ### UsageAdjustment
 

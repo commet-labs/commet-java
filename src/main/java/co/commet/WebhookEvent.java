@@ -30,6 +30,7 @@ import co.commet.models.TrialStartedData;
 import co.commet.models.TrialConvertedData;
 import co.commet.models.TrialExpiredData;
 import co.commet.models.TrialWillEndData;
+import co.commet.models.TrialExtendedData;
 import co.commet.models.TrialCheckoutReadyData;
 import co.commet.models.CheckoutReadyData;
 import co.commet.models.PaymentReceivedData;
@@ -76,7 +77,6 @@ import co.commet.models.SeatsLimitReachedData;
 import co.commet.models.AddonActivatedData;
 import co.commet.models.AddonDeactivatedData;
 import co.commet.models.UsageRecordedData;
-import co.commet.models.PayoutAvailableData;
 import co.commet.models.PayoutCreatedData;
 import co.commet.models.PayoutPaidData;
 import co.commet.models.PayoutFailedData;
@@ -197,6 +197,10 @@ public record WebhookEvent(
 
     public TrialWillEndData asTrialWillEnd() {
         return convert(TrialWillEndData.class);
+    }
+
+    public TrialExtendedData asTrialExtended() {
+        return convert(TrialExtendedData.class);
     }
 
     public TrialCheckoutReadyData asTrialCheckoutReady() {
@@ -381,10 +385,6 @@ public record WebhookEvent(
 
     public UsageRecordedData asUsageRecorded() {
         return convert(UsageRecordedData.class);
-    }
-
-    public PayoutAvailableData asPayoutAvailable() {
-        return convert(PayoutAvailableData.class);
     }
 
     public PayoutCreatedData asPayoutCreated() {
