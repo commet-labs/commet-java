@@ -8,7 +8,7 @@ plugins {
 }
 
 group = "co.commet"
-version = "9.18.0"
+version = "9.19.0"
 
 java {
     sourceCompatibility = JavaVersion.VERSION_17
