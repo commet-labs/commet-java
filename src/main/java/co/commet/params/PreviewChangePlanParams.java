@@ -5,6 +5,7 @@ public final class PreviewChangePlanParams {
     private final String billingInterval;
     private final String offerId;
     private final String promoCode;
+    private final Long customTrialDays;
     private final String planId;
     private final String planCode;
     private final String planVersionId;
@@ -14,6 +15,7 @@ public final class PreviewChangePlanParams {
         this.billingInterval = builder.billingInterval;
         this.offerId = builder.offerId;
         this.promoCode = builder.promoCode;
+        this.customTrialDays = builder.customTrialDays;
         this.planId = builder.planId;
         this.planCode = builder.planCode;
         this.planVersionId = builder.planVersionId;
@@ -27,6 +29,7 @@ public final class PreviewChangePlanParams {
     public String getBillingInterval() { return billingInterval; }
     public String getOfferId() { return offerId; }
     public String getPromoCode() { return promoCode; }
+    public Long getCustomTrialDays() { return customTrialDays; }
     public String getPlanId() { return planId; }
     public String getPlanCode() { return planCode; }
     public String getPlanVersionId() { return planVersionId; }
@@ -37,6 +40,7 @@ public final class PreviewChangePlanParams {
         private String billingInterval;
         private String offerId;
         private String promoCode;
+        private Long customTrialDays;
         private String planId;
         private String planCode;
         private String planVersionId;
@@ -57,6 +61,11 @@ public final class PreviewChangePlanParams {
 
         public Builder promoCode(String promoCode) {
             this.promoCode = promoCode;
+            return this;
+        }
+
+        public Builder customTrialDays(Long customTrialDays) {
+            this.customTrialDays = customTrialDays;
             return this;
         }
 
