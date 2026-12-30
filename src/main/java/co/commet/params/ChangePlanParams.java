@@ -7,6 +7,7 @@ public final class ChangePlanParams {
     private final String offerId;
     private final String promoCode;
     private final Long customTrialDays;
+    private final String effective;
     private final String newPlanId;
     private final String planCode;
     private final String planVersionId;
@@ -18,6 +19,7 @@ public final class ChangePlanParams {
         this.offerId = builder.offerId;
         this.promoCode = builder.promoCode;
         this.customTrialDays = builder.customTrialDays;
+        this.effective = builder.effective;
         this.newPlanId = builder.newPlanId;
         this.planCode = builder.planCode;
         this.planVersionId = builder.planVersionId;
@@ -33,6 +35,7 @@ public final class ChangePlanParams {
     public String getOfferId() { return offerId; }
     public String getPromoCode() { return promoCode; }
     public Long getCustomTrialDays() { return customTrialDays; }
+    public String getEffective() { return effective; }
     public String getNewPlanId() { return newPlanId; }
     public String getPlanCode() { return planCode; }
     public String getPlanVersionId() { return planVersionId; }
@@ -45,6 +48,7 @@ public final class ChangePlanParams {
         private String offerId;
         private String promoCode;
         private Long customTrialDays;
+        private String effective;
         private String newPlanId;
         private String planCode;
         private String planVersionId;
@@ -75,6 +79,11 @@ public final class ChangePlanParams {
 
         public Builder customTrialDays(Long customTrialDays) {
             this.customTrialDays = customTrialDays;
+            return this;
+        }
+
+        public Builder effective(String effective) {
+            this.effective = effective;
             return this;
         }
 

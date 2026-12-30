@@ -28,7 +28,7 @@ public class OffersResource {
     }
 
     /**
-     * Replace reusable offer terms. Existing applications keep their immutable accepted terms.
+     * Update an offer. Prices, benefits, phase order and durations can change until a checkout or subscription first uses the offer, before any payment; a promo code on a new subscription counts once the customer opens the checkout, and a prepayment once it is paid. After that they stay locked, even if the offer is paused or the checkout is abandoned. Include all published prices unchanged when adding missing currencies to a used offer. Replacing or omitting locked terms returns 409 offer_terms_locked. Create another offer for different terms. Accepted applications keep their original terms.
      */
     public Offer update(String id, UpdateOfferParams params) {
         return http.patch("/offers/" + id, buildBody(
@@ -62,7 +62,7 @@ public class OffersResource {
     }
 
     /**
-     * Create reusable offer terms. An offer applies to any plan and billing interval unless `planIds` or `billingInterval` limit it.
+     * Create reusable offer terms. An offer applies to any plan and billing interval unless `planIds` or `billingInterval` limit it. Terms can change until a checkout or subscription first uses the offer.
      */
     public Offer create(CreateOfferParams params) {
         return http.post("/offers", buildBody(
