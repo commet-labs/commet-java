@@ -3,7 +3,7 @@
 Install the SDK:
 
 ```kotlin
-implementation("co.commet:commet-java:9.20.0")
+implementation("co.commet:commet-java:9.21.0")
 ```
 
 Create one server-side client. Never expose an API key to browser code.
